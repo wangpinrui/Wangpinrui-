@@ -2514,5 +2514,12 @@
       } catch { showToast('❌ 還原失敗，請確認 JSON 格式是否完整'); }
     }
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
 </body>
 </html>
