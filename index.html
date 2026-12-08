@@ -382,7 +382,6 @@
           <div id="hero-hotel-chip" class="text-xs px-3 py-1 rounded-full bg-white/55 dark:bg-slate-800/55 text-slate-600 dark:text-slate-300 font-medium">
             🏨 今日首站出發起點：載入中...
           </div>
-          <div class="text-[11px] text-slate-400 font-bold mt-0.5">往上滑動收起標題、暢快瀏覽行程 👇</div>
         </div>
       </div>
 
@@ -486,66 +485,81 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="min-w-0">
             <h2 class="text-2xl sm:text-3xl font-black cute-title-shadow">🎫 票券與 QR 碼收納夾</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-300 mt-1">集中收納門票 QR 碼截圖、電子憑證連結與預約代號；點擊 QR 縮圖開啟純白高對比全螢幕掃描。</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-300 mt-1">已預載 13 天全行程必買交通與景點票券，可直接勾選備妥狀態、上傳 QR 截圖或填入訂位代號。</p>
           </div>
-          <span id="ticket-total-badge" class="px-3.5 py-2 rounded-2xl bg-sky-500/20 text-sky-900 dark:text-sky-200 font-black text-xs shrink-0">0 張</span>
+          <span id="ticket-total-badge" class="px-3.5 py-2 rounded-2xl bg-sky-500/20 text-sky-900 dark:text-sky-200 font-black text-xs shrink-0">已備妥 0 / 28 張</span>
         </div>
 
-        <!-- 快速範本按鈕 -->
+        <!-- 票券備妥進度條 -->
         <div class="space-y-1.5">
-          <div class="text-xs font-bold text-slate-400">⚡ 快速填入常用票券</div>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="prefillTicket('Visit Japan Web QR 碼', 'Day 1', '入境審查與海關申報')" class="px-2.5 py-1 rounded-full liquid-glass text-xs font-bold active:scale-95 transition">+ Visit Japan Web</button>
-            <button type="button" onclick="prefillTicket('吉卜力公園門票', 'Day 3', '1/15 10:00 入場')" class="px-2.5 py-1 rounded-full liquid-glass text-xs font-bold active:scale-95 transition">+ 吉卜力公園</button>
-            <button type="button" onclick="prefillTicket('濃飛巴士（高山⇄白川鄉）', 'Day 7', '1/19 08:50 去 / 15:15 回')" class="px-2.5 py-1 rounded-full liquid-glass text-xs font-bold active:scale-95 transition">+ 濃飛巴士</button>
-            <button type="button" onclick="prefillTicket('奧飛驒+新穗高纜車套票', 'Day 8', '1/20 高山⇄新穗高（需連網開啟）')" class="px-2.5 py-1 rounded-full liquid-glass text-xs font-bold active:scale-95 transition">+ 奧飛驒+新穗高</button>
-            <button type="button" onclick="prefillTicket('JR 特急飛驒 36 號', 'Day 8', '1/20 15:34 高山➔京都')" class="px-2.5 py-1 rounded-full liquid-glass text-xs font-bold active:scale-95 transition">+ JR 飛驒 36 號</button>
-            <button type="button" onclick="prefillTicket('天橋立一日遊巴士憑證', 'Day 9', '1/21 08:30 京都站八條口H2集合')" class="px-2.5 py-1 rounded-full liquid-glass text-xs font-bold active:scale-95 transition">+ 天橋立一日遊</button>
-            <button type="button" onclick="prefillTicket('任天堂博物館門票', 'Day 10', '1/22 10:00 入場，務必攜帶護照')" class="px-2.5 py-1 rounded-full liquid-glass text-xs font-bold active:scale-95 transition">+ 任天堂博物館</button>
-            <button type="button" onclick="prefillTicket('JR Haruka 1 號車票', 'Day 12', '1/24 05:45 京都➔關西機場')" class="px-2.5 py-1 rounded-full liquid-glass text-xs font-bold active:scale-95 transition">+ Haruka 1 號</button>
+          <div class="w-full h-2.5 rounded-full bg-slate-200/70 dark:bg-slate-700/70 overflow-hidden">
+            <div id="ticket-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-sky-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+            <span>💡 點擊卡片「📲 上傳 QR」可直接存入截圖並自動勾選已備妥</span>
+            <button type="button" onclick="restoreDefaultTickets()" class="px-2.5 py-1 rounded-full liquid-glass text-sky-700 dark:text-sky-300 active:scale-95 transition">↺ 補齊預設 28 張票券</button>
           </div>
         </div>
 
-        <!-- 新增票券表單 -->
-        <div class="p-4 rounded-2xl bg-white/55 dark:bg-slate-800/55 border border-white/60 dark:border-white/10 space-y-2.5 min-w-0">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input type="text" id="tk-title" placeholder="票券名稱 *" class="sm:col-span-2 w-full min-w-0 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400" />
-            <select id="tk-day" class="w-full min-w-0 rounded-xl px-3 py-2.5 text-sm font-bold bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none">
-              <option value="通用">🌐 通用</option>
-              <option value="Day 1">Day 1 (1/13)</option>
-              <option value="Day 2">Day 2 (1/14)</option>
-              <option value="Day 3">Day 3 (1/15)</option>
-              <option value="Day 4">Day 4 (1/16)</option>
-              <option value="Day 5">Day 5 (1/17)</option>
-              <option value="Day 6">Day 6 (1/18)</option>
-              <option value="Day 7">Day 7 (1/19)</option>
-              <option value="Day 8">Day 8 (1/20)</option>
-              <option value="Day 9">Day 9 (1/21)</option>
-              <option value="Day 10">Day 10 (1/22)</option>
-              <option value="Day 11">Day 11 (1/23)</option>
-              <option value="Day 12">Day 12 (1/24)</option>
-              <option value="Day 13">Day 13 (1/25)</option>
-            </select>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input type="text" id="tk-code" placeholder="預約編號 / 訂位代號（選填）" class="w-full min-w-0 rounded-xl px-3.5 py-2.5 text-sm font-mono bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400" />
-            <input type="url" id="tk-url" placeholder="電子票券網址 https://...（選填）" class="w-full min-w-0 rounded-xl px-3.5 py-2.5 text-sm bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400" />
-          </div>
-          <input type="text" id="tk-note" placeholder="備註（例如入場時段、乘車月台）" class="w-full min-w-0 rounded-xl px-3.5 py-2.5 text-sm bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400" />
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-sky-500 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow active:scale-95 transition">
-              <span>📲 上傳 QR 截圖</span>
-              <input type="file" id="tk-file-input" accept="image/*" class="hidden" onchange="handleTicketQrSelect(this)" />
-            </label>
-            <div id="tk-qr-preview-wrap" class="hidden items-center gap-2">
-              <img id="tk-qr-preview-img" src="" alt="QR 預覽" class="w-10 h-10 rounded-lg object-contain bg-white p-0.5 border" />
-              <button type="button" onclick="clearPendingTicketQr()" class="text-xs text-rose-500 font-bold">清除</button>
+        <!-- 可收合：手動新增自訂票券表單 -->
+        <details id="tk-add-details" class="rounded-2xl bg-white/55 dark:bg-slate-800/55 border border-white/60 dark:border-white/10 overflow-hidden group">
+          <summary class="px-4 py-3 font-black text-xs sm:text-sm flex items-center justify-between cursor-pointer select-none">
+            <span>➕ 手動新增其他自訂票券 / 餐廳訂位</span>
+            <span class="summary-chevron text-xs transition-transform duration-300">▼</span>
+          </summary>
+          <div class="px-4 pb-4 pt-2 border-t border-white/40 dark:border-white/10 space-y-2.5 min-w-0">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input type="text" id="tk-title" placeholder="票券名稱 *" class="sm:col-span-2 w-full min-w-0 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+              <select id="tk-day" class="w-full min-w-0 rounded-xl px-3 py-2.5 text-sm font-bold bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none">
+                <option value="通用">🌐 通用</option>
+                <option value="Day 1">Day 1 (1/13)</option>
+                <option value="Day 2">Day 2 (1/14)</option>
+                <option value="Day 3">Day 3 (1/15)</option>
+                <option value="Day 4">Day 4 (1/16)</option>
+                <option value="Day 5">Day 5 (1/17)</option>
+                <option value="Day 6">Day 6 (1/18)</option>
+                <option value="Day 7">Day 7 (1/19)</option>
+                <option value="Day 8">Day 8 (1/20)</option>
+                <option value="Day 9">Day 9 (1/21)</option>
+                <option value="Day 10">Day 10 (1/22)</option>
+                <option value="Day 11">Day 11 (1/23)</option>
+                <option value="Day 12">Day 12 (1/24)</option>
+                <option value="Day 13">Day 13 (1/25)</option>
+              </select>
             </div>
-            <button type="button" onclick="addTicketItem()" class="ml-auto px-5 py-2.5 rounded-xl bg-coral text-white font-black text-xs shadow active:scale-95 transition">💾 儲存票券</button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="tk-buy-type" class="w-full min-w-0 rounded-xl px-3 py-2.5 text-sm font-bold bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none">
+                <option value="事前預訂">🔖 事前預訂</option>
+                <option value="已預約">✅ 已預約</option>
+                <option value="現場購票">🏪 現場購票</option>
+                <option value="刷 IC 卡">💳 刷 IC 卡</option>
+                <option value="行前必辦">📋 行前必辦</option>
+              </select>
+              <input type="text" id="tk-price" placeholder="參考票價（例如 ¥1,000，選填）" class="w-full min-w-0 rounded-xl px-3.5 py-2.5 text-sm bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="tk-code" placeholder="預約編號 / 訂位代號（選填）" class="w-full min-w-0 rounded-xl px-3.5 py-2.5 text-sm font-mono bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+              <input type="url" id="tk-url" placeholder="電子票券網址 https://...（選填）" class="w-full min-w-0 rounded-xl px-3.5 py-2.5 text-sm bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            </div>
+            <input type="text" id="tk-note" placeholder="備註（例如入場時段、乘車月台）" class="w-full min-w-0 rounded-xl px-3.5 py-2.5 text-sm bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-sky-500 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow active:scale-95 transition">
+                <span>📲 上傳 QR 截圖</span>
+                <input type="file" id="tk-file-input" accept="image/*" class="hidden" onchange="handleTicketQrSelect(this)" />
+              </label>
+              <div id="tk-qr-preview-wrap" class="hidden items-center gap-2">
+                <img id="tk-qr-preview-img" src="" alt="QR 預覽" class="w-10 h-10 rounded-lg object-contain bg-white p-0.5 border" />
+                <button type="button" onclick="clearPendingTicketQr()" class="text-xs text-rose-500 font-bold">清除</button>
+              </div>
+              <button type="button" onclick="addTicketItem()" class="ml-auto px-5 py-2.5 rounded-xl bg-coral text-white font-black text-xs shadow active:scale-95 transition">💾 儲存票券</button>
+            </div>
           </div>
-        </div>
+        </details>
 
-        <div id="ticket-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        <!-- 共用隱藏檔案選擇器：單張票券直接上傳 QR 截圖 -->
+        <input type="file" id="tk-card-qr-input" accept="image/*" class="hidden" onchange="handleCardQrUpload(this)" />
+
+        <div id="ticket-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
       </div>
 
       <div id="ticket-list-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 min-w-0"></div>
@@ -589,7 +603,7 @@
     </section>
 
     <!-- =====================================================
-         分頁 5：🛂 護照與日記（無 IG 匯出，含物理紙吹雪）
+         分頁 5：🛂 護照與日記（含物理紙吹雪）
          ===================================================== -->
     <section id="tab-passport" class="tab-section space-y-4 min-w-0">
       <div class="liquid-glass rounded-3xl p-5 sm:p-6 space-y-4">
@@ -721,13 +735,61 @@
           <h3 class="text-lg font-black flex items-center gap-2">🗣️ 日文溝通問路卡</h3>
           <span class="text-xs text-slate-500 dark:text-slate-400">點卡片全螢幕出示・點 🔊 日語朗讀</span>
         </div>
+
+        <!-- 手動中翻日＋語音朗讀欄位（附 Google 翻譯備案） -->
+        <div class="p-4 rounded-2xl bg-white/55 dark:bg-slate-800/55 border border-white/60 dark:border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label for="custom-trans-input" class="text-xs sm:text-sm font-black text-sky-800 dark:text-sky-200">✍️ 手動中翻日＆即時語音朗讀</label>
+            <button type="button" onclick="clearCustomTrans()" class="text-xs font-bold text-slate-400 hover:text-rose-500 transition">🗑️ 清空</button>
+          </div>
+          <textarea
+            id="custom-trans-input"
+            rows="2"
+            placeholder="輸入想說的中文，例如：請問這班公車有到清水寺嗎？"
+            oninput="updateGoogleTransLink()"
+            onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); translateCustomToJapanese(); }"
+            class="w-full rounded-2xl p-3 text-sm font-medium bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400"
+          ></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btn-custom-trans" onclick="translateCustomToJapanese()" class="py-2.5 px-3 rounded-2xl bg-sky-500 text-white font-black text-xs sm:text-sm shadow hover:brightness-105 active:scale-95 transition">
+              🔄 翻譯成日文
+            </button>
+            <a id="custom-trans-glink" href="https://translate.google.com/?sl=zh-TW&tl=ja&op=translate" target="_blank" rel="noopener noreferrer" class="native-ext-link py-2.5 px-3 rounded-2xl liquid-glass text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100 hover:brightness-95">
+              🌐 Google 翻譯
+            </a>
+          </div>
+
+          <!-- 翻譯失敗自動備案提示 -->
+          <div id="custom-trans-fallback" class="hidden p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 space-y-2.5 text-center">
+            <div class="text-xs font-bold text-amber-900 dark:text-amber-200">⚠️ 即時翻譯暫時無法連線，請直接開啟 Google 翻譯</div>
+            <a id="custom-trans-fallback-link" href="https://translate.google.com/?sl=zh-TW&tl=ja&op=translate" target="_blank" rel="noopener noreferrer" class="native-ext-link w-full py-2.5 rounded-xl bg-amber-400 text-slate-900 font-black text-xs sm:text-sm shadow">
+              🌐 直接跳轉 Google 翻譯
+            </a>
+          </div>
+
+          <!-- 翻譯成功結果與發聲區 -->
+          <div id="custom-trans-result" class="hidden p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 space-y-3">
+            <div class="space-y-1">
+              <div class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">🇯🇵 日文翻譯結果</div>
+              <div id="custom-trans-ja" class="text-lg sm:text-xl font-black leading-snug break-words text-slate-900 dark:text-white"></div>
+              <div id="custom-trans-zh" class="text-xs text-slate-500 dark:text-slate-400"></div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button type="button" onclick="speakJapanese(currentCustomJa)" class="py-2 px-2.5 rounded-xl bg-emerald-500 text-white font-black text-xs shadow active:scale-95 transition">🔊 日語朗讀</button>
+              <button type="button" onclick="openPhraseFull(currentCustomJa, currentCustomZh)" class="py-2 px-2.5 rounded-xl bg-coral text-white font-black text-xs shadow active:scale-95 transition">📱 全螢幕出示</button>
+              <button type="button" onclick="copyCustomJapanese()" class="py-2 px-2.5 rounded-xl liquid-glass font-bold text-xs active:scale-95 transition">📋 複製日文</button>
+              <a id="custom-trans-res-glink" href="https://translate.google.com/?sl=zh-TW&tl=ja&op=translate" target="_blank" rel="noopener noreferrer" class="native-ext-link py-2 px-2.5 rounded-xl liquid-glass font-bold text-xs text-slate-800 dark:text-slate-100">🌐 Google 翻譯</a>
+            </div>
+          </div>
+        </div>
+
         <div id="phrase-inline-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         <div id="phrase-inline-body" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
     </section>
 
     <!-- =====================================================
-         分頁 7：🧰 實用小工具（無 IG 匯出）
+         分頁 7：🧰 實用小工具
          ===================================================== -->
     <section id="tab-tools" class="tab-section space-y-4 min-w-0">
       <div class="px-1">
@@ -856,6 +918,55 @@
     </div>
   </div>
 
+  <!-- 彈窗 1B：編輯單張票券詳情（預約代號、連結、備註） -->
+  <div id="modal-ticket-edit" class="fixed inset-0 z-[88] hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-md" onclick="if(event.target===this) closeModal('modal-ticket-edit')">
+    <div onclick="event.stopPropagation()" class="liquid-glass-strong relative z-10 pointer-events-auto w-full max-w-md rounded-3xl p-5 space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-lg font-black">✏️ 編輯票券資訊</h3>
+        <button type="button" onclick="closeModal('modal-ticket-edit')" class="w-9 h-9 rounded-full liquid-glass font-bold">✕</button>
+      </div>
+      <input type="hidden" id="etk-id" />
+      <div class="space-y-2.5 text-sm">
+        <div>
+          <label for="etk-title" class="block text-xs font-bold text-slate-500 mb-1">票券名稱</label>
+          <input type="text" id="etk-title" class="w-full rounded-xl px-3.5 py-2.5 font-bold bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="etk-buy-type" class="block text-xs font-bold text-slate-500 mb-1">購票類型</label>
+            <select id="etk-buy-type" class="w-full rounded-xl px-3 py-2.5 font-bold bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none">
+              <option value="事前預訂">事前預訂</option>
+              <option value="已預約">已預約</option>
+              <option value="現場購票">現場購票</option>
+              <option value="刷 IC 卡">刷 IC 卡</option>
+              <option value="行前必辦">行前必辦</option>
+            </select>
+          </div>
+          <div>
+            <label for="etk-price" class="block text-xs font-bold text-slate-500 mb-1">參考票價</label>
+            <input type="text" id="etk-price" class="w-full rounded-xl px-3 py-2.5 bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label for="etk-code" class="block text-xs font-bold text-slate-500 mb-1">預約編號 / 訂位代號</label>
+          <input type="text" id="etk-code" placeholder="輸入預約代號或航班編號" class="w-full rounded-xl px-3.5 py-2.5 font-mono bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+        </div>
+        <div>
+          <label for="etk-url" class="block text-xs font-bold text-slate-500 mb-1">電子憑證網址</label>
+          <input type="url" id="etk-url" placeholder="https://..." class="w-full rounded-xl px-3.5 py-2.5 bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400" />
+        </div>
+        <div>
+          <label for="etk-note" class="block text-xs font-bold text-slate-500 mb-1">備註說明</label>
+          <textarea id="etk-note" rows="3" class="w-full rounded-xl px-3.5 py-2.5 bg-white/85 dark:bg-slate-900/75 border border-slate-300/60 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-sky-400"></textarea>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="closeModal('modal-ticket-edit')" class="py-3 rounded-2xl liquid-glass font-bold text-sm">取消</button>
+        <button type="button" onclick="saveEditedTicket()" class="py-3 rounded-2xl bg-coral text-white font-black text-sm shadow">💾 儲存變更</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 彈窗 2：日文全螢幕問路卡 -->
   <div id="modal-phrase-full" class="fixed inset-0 z-[85] hidden items-center justify-center p-5 bg-slate-900/70 backdrop-blur-xl" onclick="if(event.target===this) closeModal('modal-phrase-full')">
     <div onclick="event.stopPropagation()" class="liquid-glass-strong relative z-10 pointer-events-auto w-full max-w-md rounded-3xl p-7 text-center space-y-5">
@@ -923,7 +1034,7 @@
       <div class="p-4 rounded-2xl liquid-glass space-y-1.5 text-sm">
         <div class="font-black mb-1">🏨 住宿清單（系統已綁定為每日出發點）</div>
         <div>• Day 1 晚間 (1/13)：中部國際機場 舒適飯店 (Comfort Hotel)</div>
-        <div>• Day 2–5 (1/14–1/17)：名古屋站西口 Springfield Airbnb</div>
+        <div>• Day 2–5 (1/14–1/17)：名古屋龜島 Airbnb（近名古屋站）</div>
         <div>• Day 6–7 (1/18–1/19)：高山站前 Residence Hotel Takayama</div>
         <div>• Day 8–11 (1/20–1/23)：京都 櫻花台酒店 (Sakura Terrace)</div>
         <div>• Day 12 (1/24)：那霸 國際通飯店 (Hotel Resol Trinity Naha)</div>
@@ -1005,10 +1116,10 @@
     const DAILY_HOTEL = [
       { name: '高鐵左營站', query: '高鐵左營站' },
       { name: '中部機場 舒適飯店', query: 'コンフォートホテル中部国際空港' },
-      { name: '名古屋站西口 Airbnb', query: '名古屋駅 太閤通口' },
-      { name: '名古屋站西口 Airbnb', query: '名古屋駅 太閤通口' },
-      { name: '名古屋站西口 Airbnb', query: '名古屋駅 太閤通口' },
-      { name: '名古屋站西口 Airbnb', query: '名古屋駅 太閤通口' },
+      { name: '名古屋龜島 Airbnb', query: '亀島駅 名古屋' },
+      { name: '名古屋龜島 Airbnb', query: '亀島駅 名古屋' },
+      { name: '名古屋龜島 Airbnb', query: '亀島駅 名古屋' },
+      { name: '名古屋龜島 Airbnb', query: '亀島駅 名古屋' },
       { name: '高山站前 Residence Hotel', query: 'レジデンスホテル高山駅前' },
       { name: '高山站前 Residence Hotel', query: 'レジデンスホテル高山駅前' },
       { name: '京都 櫻花台酒店 (Sakura Terrace)', query: 'サクラテラス 京都' },
@@ -1019,7 +1130,7 @@
     ];
 
     const REGION_HOTEL = {
-      '名古屋・常滑': { name: '名古屋站西口住宿', query: '名古屋駅 太閤通口' },
+      '名古屋・常滑': { name: '名古屋龜島住宿', query: '亀島駅 名古屋' },
       '高山・飛驒': { name: '高山站前住宿', query: 'レジデンスホテル高山駅前' },
       '京都': { name: '京都櫻花台酒店', query: 'サクラテラス 京都' },
       '沖繩・那霸': { name: '那霸國際通飯店', query: 'ホテルリソルトリニティ那覇' }
@@ -1031,29 +1142,29 @@
     const DAILY_FOOD = [
       // Day 1: 無早無午，僅中部機場晚餐
       { b: [], l: [], d: [['矢場とん 中部機場店 (味噌豬排)','矢場とん 中部国際空港店'],['まるや本店 中部機場店 (鰻魚飯三吃)','まるや本店 中部国際空港店'],['世界の山ちゃん 中部機場店 (手羽先)','世界の山ちゃん 中部国際空港店'],['鶏三和 中部機場店 (交趾雞親子丼)','鶏三和 中部国際空港店'],['鈴波 中部機場店 (味醂粕漬烤魚)','鈴波 中部国際空港店'],['魚錠 中部機場店 (知多鮮魚壽司)','魚錠 中部国際空港店']] },
-      // Day 2: 飯店附早餐故省略早餐；午名驛/大須、晚榮商圈
-      { b: [], l: [['矢場とん 名駅ESCA店','矢場とん エスカ店'],['まるや本店 名駅店','まるや本店 名駅店'],['コンパル 大須本店 (炸蝦三明治)','コンパル 大須本店'],['李さんの台湾名物屋台 大須','李さんの台湾名物屋台 本店 大須'],['山本屋総本家 名駅店 (味噌烏龍)','山本屋総本家 名駅店'],['かつくら JR Gate Tower (炸豬排)','かつくら 名古屋']], d: [['世界の山ちゃん 榮店','世界の山ちゃん 栄店'],['風来坊 榮店 (元祖手羽先)','風来坊 栄店'],['伍味酉 本店 榮 (居酒屋)','伍味酉 本店 栄'],['鳥貴族 榮店 (烤雞串)','鳥貴族 栄店'],['ひつまぶし備長 ラシック店','ひつまぶし備長 ラシック店'],['一風堂 名古屋榮店 (豚骨拉麵)','一風堂 名古屋栄ブロッサ店']] },
+      // Day 2: 飯店附早餐故省略早餐；午常滑/名驛、晚榮商圈（首位暫定：麺処ぐり虎 名古屋栄）
+      { b: [], l: [['常滑屋 (知多半島海鮮定食)','常滑屋 常滑'],['麺や 晴れる屋 常滑店 (拉麵)','麺や 晴れる屋 常滑'],['矢場とん 名駅ESCA店','矢場とん エスカ店'],['まるや本店 名駅店','まるや本店 名駅店'],['山本屋総本家 名駅店 (味噌烏龍)','山本屋総本家 名駅店'],['イオンモール Noritake Garden 美食街','イオンモール Nagoya Noritake Garden']], d: [['⭐ 麺処ぐり虎 名古屋栄 (暫定晚餐・雞鹽拉麵/辛味沾麵)','麺処ぐり虎 名古屋栄'],['世界の山ちゃん 榮店','世界の山ちゃん 栄店'],['風来坊 榮店 (元祖手羽先)','風来坊 栄店'],['伍味酉 本店 榮 (居酒屋)','伍味酉 本店 栄'],['鳥貴族 榮店 (烤雞串)','鳥貴族 栄店'],['ひつまぶし備長 ラシック店','ひつまぶし備長 ラシック店']] },
       // Day 3: 吉卜力公園日
       { b: [['コメダ珈琲店 名古屋駅西','コメダ珈琲店 名古屋駅西店'],['Bucyo Coffee (紅豆奶油吐司)','Bucyo Coffee 名古屋'],['Coffee House Kako 柳橋店','Coffee House Kako 柳橋店'],['星乃珈琲店 名駅店','星乃珈琲店 名駅店'],['松屋 名古屋駅西口 (鮭魚/豬肉)','松屋 名古屋駅西口店']], l: [['大陸横断飛行 (吉卜力大倉庫)','大陸横断飛行 ジブリパーク'],['空飛ぶオーブン (魔女之谷)','空飛ぶオーブン ジブリパーク'],['ロタンダ 風ヶ丘 (和風飯糰)','ロタンダ 風ヶ丘'],['スガキヤ 愛・地球博記念公園','スガキヤ 愛・地球博記念公園'],['イオンモール長久手 美食街','イオンモール長久手']], d: [['まるや本店 JR名古屋駅店','まるや本店 JR名古屋駅店'],['鳥開総本家 名駅西口 (親子丼)','鳥開総本家 名古屋駅西口店'],['鈴波 エスカ店 (烤魚定食)','鈴波 エスカ店'],['まるは食堂 名駅 (炸大蝦海鮮)','まるは食堂 名古屋駅'],['一蘭 名古屋駅店','一蘭 名古屋駅店']] },
-      // Day 4: 名古屋港 + 熱田神宮
-      { b: [['コメダ珈琲店 エスカ店','コメダ珈琲店 エスカ店'],['Bucyo Coffee','Bucyo Coffee 名古屋'],['プロント 名古屋駅','プロント 名古屋駅'],['ヴィ・ド・フランス 名古屋駅','ヴィ・ド・フランス 名古屋駅'],['松屋 名古屋駅西店','松屋 名古屋駅西店']], l: [['名古屋港 JETTY 美食廣場','JETTY 名古屋港'],['築地食堂 源ちゃん 名古屋港','築地食堂 源ちゃん 名古屋港'],['水族館餐廳 アリバダ','レストラン アリバダ 名古屋港水族館'],['レッドロブスター 名古屋港','レッドロブスター 名古屋港'],['ららぽーと名古屋みなとアクルス','ららぽーと名古屋みなとアクルス']], d: [['あつた蓬萊軒 神宮店 (鰻魚飯)','あつた蓬莱軒 神宮店'],['あつた蓬萊軒 本店','あつた蓬莱軒 本店'],['宮きしめん 神宮店 (扁烏龍)','宮きしめん 神宮店'],['あつたnagAya (神宮前海鮮串燒)','あつたnagAya'],['鳥貴族 神宮前店','鳥貴族 神宮前店']] },
-      // Day 5: 名古屋城 + 科學館 + 則武之森
-      { b: [['Coffee House Kako 花車本店','Coffee House Kako 花車本店'],['コンパル メイチカ店','コンパル メイチカ店'],['ツバメヤ 大名古屋ビルヂング','ツバメヤ 大名古屋ビルヂング店'],['星乃珈琲店 名駅店','星乃珈琲店 名駅店'],['JR高島屋 地下麵包坊','ジェイアール名古屋タカシマヤ パン']], l: [['金シャチ横丁 矢場とん','矢場とん 名古屋城金シャチ横丁店'],['金シャチ横丁 鳥開総本家','鳥開総本家 金シャチ横丁店'],['金シャチ横丁 鯱市 (咖哩烏龍)','鯱市 金シャチ横丁'],['山本屋本店 榮中央店','山本屋本店 栄中央店'],['味仙 矢場店','味仙 矢場店']], d: [['イオンモール Noritake Garden','イオンモール Nagoya Noritake Garden'],['かつくら 名古屋駅 (炸豬排)','かつくら 名古屋'],['世界の山ちゃん 名駅西口','世界の山ちゃん 名古屋駅西口店'],['鈴波 大名古屋ビルヂング','鈴波 大名古屋ビルヂング店'],['鳥貴族 名古屋駅西口','鳥貴族 名古屋駅西口店']] },
-      // Day 6: 犬山城 + 高山
-      { b: [['名鉄名古屋駅 麵包咖啡','名鉄名古屋駅 カフェ'],['コンパル メイチカ店','コンパル メイチカ店'],['コメダ珈琲店 名古屋駅西','コメダ珈琲店 名古屋駅西店'],['松屋 名古屋駅西口','松屋 名古屋駅西口店'],['全家 名鉄名古屋駅','ファミリーマート 名鉄名古屋駅']], l: [['犬山城下町 昭和横丁','犬山城下町 昭和横丁'],['壽俵屋 犬山井上邸 (醬油鍋巴)','壽俵屋 犬山井上邸'],['山田五平餅店 犬山','山田五平餅店 犬山'],['本町茶寮 犬山 (田樂豆腐)','本町茶寮 犬山'],['伊勢屋砂おろし (蕎麥麵)','伊勢屋砂おろし 犬山']], d: [['脇屋 高山 (飛驒豬炭火燒肉)','脇屋 高山'],['焼き鳥 串の八 高山','焼き鳥 串の八 高山'],['京や 高山 (飛驒豬朴葉味噌)','京や 高山'],['寿司 大手町 高山 (北陸鮮魚)','寿司 大手町 高山'],['居酒屋 和田 高山','居酒屋 和田 高山']] },
-      // Day 7: 白川鄉 + 高山
-      { b: [['宮川朝市 (玉子燒/飛驒鮮奶)','宮川朝市 高山'],['陣屋前朝市 (蘋果汁/烤麻糬)','陣屋前朝市 高山'],['トラン・ブルー (冠軍麵包)','トラン・ブルー 高山'],['高山濃飛巴士中心 飯糰','高山濃飛バスセンター'],['全家 高山駅前店','ファミリーマート 高山駅前店']], l: [['落人 白川郷 (地爐紅豆湯/咖哩)','落人 白川郷'],['忠兵衛 白川郷 (鄉土定食)','忠兵衛 白川郷'],['いろり 白川郷 (朴葉味噌豬)','いろり 白川郷'],['蕎麦脇本 白川郷','蕎麦脇本 白川郷'],['今藤商店 白川郷 (五平餅)','今藤商店 白川郷']], d: [['麺屋しらかわ 高山拉麵','麺屋しらかわ 高山'],['桔梗屋 高山拉麵','桔梗屋 高山'],['角桑 高山 (朴葉味噌豬)','角桑 高山'],['国八食堂 (鐵板豆腐/豬肉)','国八食堂 高山'],['松喜すし 高山','松喜すし 高山']] },
+      // Day 4: 上午熱田神宮 + 全天名古屋港 + 晚回名驛
+      { b: [['コメダ珈琲店 エスカ店','コメダ珈琲店 エスカ店'],['Bucyo Coffee','Bucyo Coffee 名古屋'],['宮きしめん 神宮店 (熱田境內扁烏龍)','宮きしめん 神宮店'],['ヴィ・ド・フランス 名古屋駅','ヴィ・ド・フランス 名古屋駅'],['松屋 名古屋駅西店','松屋 名古屋駅西店']], l: [['名古屋港 JETTY 美食廣場 (憑水族館票根)','JETTY 名古屋港'],['築地食堂 源ちゃん 名古屋港','築地食堂 源ちゃん 名古屋港'],['水族館餐廳 アリバダ','レストラン アリバダ 名古屋港水族館'],['レッドロブスター 名古屋港','レッドロブスター 名古屋港'],['ららぽーと名古屋みなとアクルス','ららぽーと名古屋みなとアクルス']], d: [['かつくら JR Gate Tower (炸豬排)','かつくら 名古屋'],['世界の山ちゃん 名駅西口','世界の山ちゃん 名古屋駅西口店'],['鳥開総本家 名駅西口 (親子丼)','鳥開総本家 名古屋駅西口店'],['鈴波 大名古屋ビルヂング','鈴波 大名古屋ビルヂング店'],['鳥貴族 名古屋駅西口','鳥貴族 名古屋駅西口店']] },
+      // Day 5: 名古屋市科學館 (15:20 天文館) + 大須商店街（首位暫定：すゞ家 赤門店）
+      { b: [['Coffee House Kako 花車本店','Coffee House Kako 花車本店'],['コンパル メイチカ店','コンパル メイチカ店'],['ツバメヤ 大名古屋ビルヂング','ツバメヤ 大名古屋ビルヂング店'],['星乃珈琲店 名駅店','星乃珈琲店 名駅店'],['JR高島屋 地下麵包坊','ジェイアール名古屋タカシマヤ パン']], l: [['山本屋本店 榮中央店 (味噌烏龍)','山本屋本店 栄中央店'],['味仙 矢場店 (台灣拉麵/青菜)','味仙 矢場店'],['矢場とん 矢場町本店 (味噌豬排)','矢場とん 矢場町本店'],['伏見周邊定食 / 咖啡簡餐','伏見駅 名古屋 ランチ'],['白川公園周邊烏龍麵','白川公園 名古屋 ランチ']], d: [['⭐ すゞ家 赤門店 (暫定晚餐・老字號炸豬排，17:00開門)','すゞ家 赤門店 名古屋'],['コンパル 大須本店 (炸蝦三明治)','コンパル 大須本店'],['李さんの台湾名物屋台 大須','李さんの台湾名物屋台 本店 大須'],['銀のあん 大須 (可頌鯛魚燒)','銀のあん 大須'],['鳥貴族 名古屋駅西口','鳥貴族 名古屋駅西口店']] },
+      // Day 6: 犬山城 (午吃鰻與釜飯九) + 高山 (晚駿河屋採買)
+      { b: [['名鉄名古屋駅 麵包咖啡','名鉄名古屋駅 カフェ'],['コンパル メイチカ店','コンパル メイチカ店'],['コメダ珈琲店 名古屋駅西','コメダ珈琲店 名古屋駅西店'],['松屋 名古屋駅西口','松屋 名古屋駅西口店'],['全家 名鉄名古屋駅','ファミリーマート 名鉄名古屋駅']], l: [['鰻與釜飯九 (已排定 11:15 午餐)','うなぎと釜めし 九 犬山'],['犬山城下町 昭和横丁','犬山城下町 昭和横丁'],['壽俵屋 犬山井上邸 (醬油鍋巴)','壽俵屋 犬山井上邸'],['山田五平餅店 犬山','山田五平餅店 犬山'],['本町茶寮 犬山 (田樂豆腐)','本町茶寮 犬山']], d: [['駿河屋 Asumo 店 (超市採買自煮/熟食)','駿河屋アスモ店 高山'],['脇屋 高山 (飛驒豬炭火燒肉)','脇屋 高山'],['焼き鳥 串の八 高山','焼き鳥 串の八 高山'],['京や 高山 (飛驒豬朴葉味噌)','京や 高山'],['寿司 大手町 高山 (北陸鮮魚)','寿司 大手町 高山']] },
+      // Day 7: 白川鄉 + 午後彈性飛驒古川 + 高山超市採買
+      { b: [['高山濃飛巴士中心 飯糰','高山濃飛バスセンター'],['全家 高山駅前店','ファミリーマート 高山駅前店'],['宮川朝市 (玉子燒/飛驒鮮奶)','宮川朝市 高山'],['トラン・ブルー (冠軍麵包)','トラン・ブルー 高山'],['7-11 高山駅西','セブンイレブン 高山駅西']], l: [['落人 白川郷 (地爐紅豆湯/咖哩)','落人 白川郷'],['忠兵衛 白川郷 (鄉土定食)','忠兵衛 白川郷'],['いろり 白川郷 (朴葉味噌豬)','いろり 白川郷'],['蕎麦脇本 白川郷','蕎麦脇本 白川郷'],['今藤商店 白川郷 (五平餅)','今藤商店 白川郷']], d: [['駿河屋 Asumo 店 (高山超市採買晚餐)','駿河屋アスモ店 高山'],['麺屋しらかわ 高山拉麵','麺屋しらかわ 高山'],['桔梗屋 高山拉麵','桔梗屋 高山'],['角桑 高山 (朴葉味噌豬)','角桑 高山'],['国八食堂 (鐵板豆腐/豬肉)','国八食堂 高山']] },
       // Day 8: 新穗高 + 京都
       { b: [['高山濃飛巴士中心 飯糰熱飲','高山濃飛バスセンター'],['全家 高山駅前店','ファミリーマート 高山駅前店'],['7-11 高山駅西','セブンイレブン 高山駅西'],['高山駅 鐵路便當','高山駅'],['トラン・ブルー (前晚預買)','トラン・ブルー 高山']], l: [['西穂高口駅 展望食堂 (山頂拉麵)','西穂高口駅'],['しらかば平駅 現烤麵包坊','しらかば平駅'],['高山駅 駅弁「豚めし」(帶上特急)','高山駅 弁当'],['角桑 高山 (14:36抵高山快吃)','角桑 高山'],['そば処 えびす 高山','そば処 えびす 高山']], d: [['京都拉麺小路 (京都站10F)','京都拉麺小路'],['鳥貴族 京都駅八条口','鳥貴族 京都駅八条口店'],['串八 京都駅八条口','串八 京都駅八条口店'],['かつくら 京都駅ビル店','かつくら 京都駅ビル店'],['京都ポルタ 地下街海鮮丼','京都ポルタ']] },
-      // Day 9: 天橋立 & 伊根巴士團
-      { b: [['サクラテラス 京都 飯店早餐','サクラテラス 京都'],['志津屋 京都駅 (炸豬排三明治)','志津屋 京都駅店'],['小川珈琲 京都駅店','小川珈琲 京都駅店'],['進々堂 JR京都駅','進々堂 JR京都駅'],['7-11 JR京都駅','JR京都駅 セブンイレブン']], l: [['勘七茶屋 天橋立 (海鮮/智惠餅)','勘七茶屋 天橋立'],['橋立大丸本店 天橋立 (蛤蜊丼)','橋立大丸本店 天橋立'],['はしだて茶屋 天橋立','はしだて茶屋 天橋立'],['天橋立ビューランド 展望餐廳','天橋立ビューランド'],['INE CAFE 伊根舟屋 (午後茶)','INE CAFE 伊根']], d: [['かに家 京都店 (螃蟹會席)','かに家 京都店'],['串八 京都駅八条口','串八 京都駅八条口店'],['鳥貴族 京都駅八条口','鳥貴族 京都駅八条口店'],['京都拉麺小路','京都拉麺小路'],['イオンモールKYOTO 美食街','イオンモールKYOTO']] },
-      // Day 10: 任天堂博物館 + 宇治
-      { b: [['小川珈琲 京都駅店','小川珈琲 京都駅店'],['進々堂 JR京都駅','進々堂 JR京都駅'],['志津屋 京都駅店','志津屋 京都駅店'],['イノダコーヒ 八条口支店','イノダコーヒ 八条口支店'],['松屋 京都駅八条口','松屋 京都駅八条口店']], l: [['任天堂博物館 はてなバーガー','ニンテンドーミュージアム'],['中村藤吉本店 宇治 (抹茶蕎麥)','中村藤吉本店 宇治'],['中村藤吉 平等院店','中村藤吉 平等院店'],['伊藤久右衛門 宇治本店','伊藤久右衛門 宇治本店'],['鮎宗 宇治川畔 (鰻魚茶蕎麥)','鮎宗 宇治']], d: [['京都拉麺小路','京都拉麺小路'],['かつくら 京都駅ビル店','かつくら 京都駅ビル店'],['東洋亭 京都ポルタ店','グリルキャピタル東洋亭 ポルタ店'],['鳥貴族 京都駅八条口','鳥貴族 京都駅八条口店'],['京都ポルタ 地下街和食','京都ポルタ']] },
-      // Day 11: 清水寺 + 伏見稻荷 + 錦市場
-      { b: [['イノダコーヒ 清水支店','イノダコーヒ 清水支店'],['前田珈琲 高台寺店','前田珈琲 高台寺店'],['% Arabica 京都東山','アラビカ 京都 東山'],['星巴克 京都二寧坂茶屋','スターバックス 京都二寧坂'],['志津屋 京都駅 (早鳥外帶)','志津屋 京都駅店']], l: [['鳥せい 本店 伏見 (烤雞丼)','鳥せい 本店 伏見'],['祢ざめ家 伏見稻荷 (鰻魚/稻荷)','祢ざめ家 伏見稲荷'],['錦市場 鮮魚木村 / 三木鶏卵','錦市場 京都'],['麺屋 猪一 河原町 (白醬油拉麵)','麺屋 猪一 京都'],['Gion Duck Noodles 祇園','Gion Duck Noodles 京都']], d: [['かつくら 三条本店 (炸豬排)','かつくら 三条本店'],['柚子元 先斗町 (柚子豬肉鍋)','柚子元 先斗町店'],['寿司 魚心 河原町','魚心 河原町店'],['侘家古暦堂 (炭火燒鳥)','侘家古暦堂 京都'],['鳥貴族 京都駅八条口','鳥貴族 京都駅八条口店']] },
-      // Day 12: 飛沖繩（清晨搭Haruka故無早餐；午牧志市場、晚國際通）
-      { b: [], l: [['ポーたま 牧志市場店 (豬肉蛋飯糰)','ポーたま 牧志市場店'],['OKINAWA SOBA EIBUN (沖繩麵)','OKINAWA SOBA EIBUN'],['第一牧志公設市場 2F 食堂','第一牧志公設市場'],['花笠食堂 那霸平和通','花笠食堂 那覇'],['暖暮拉麵 那霸牧志店','暖暮 那覇牧志店']], d: [['まつもと 那霸 (阿古豬涮涮鍋)','まつもと 那覇 アグー豚'],['我那覇豚肉店 (阿古豬燒肉)','我那覇豚肉店'],['鉄板焼 碧 国際通り (指定阿古豬/龍蝦)','鉄板焼 碧 国際通り'],['国際通り 屋台村','国際通り 屋台村'],['幸せのパンケーキ 瀬長島 (夕陽午茶)','幸せのパンケーキ 瀬長島']] },
-      // Day 13: 早班機返台（早那霸機場、午桃園機場/高鐵；13:00返抵高雄無晚餐）
+      // Day 9: 天橋立 & 伊根巴士團 + 晚上與思羽在日本讀書同學聚餐
+      { b: [['サクラテラス 京都 飯店早餐','サクラテラス 京都'],['志津屋 京都駅 (炸豬排三明治)','志津屋 京都駅店'],['小川珈琲 京都駅店','小川珈琲 京都駅店'],['進々堂 JR京都駅','進々堂 JR京都駅'],['7-11 JR京都駅','JR京都駅 セブンイレブン']], l: [['勘七茶屋 天橋立 (海鮮/智惠餅)','勘七茶屋 天橋立'],['橋立大丸本店 天橋立 (蛤蜊丼)','橋立大丸本店 天橋立'],['はしだて茶屋 天橋立','はしだて茶屋 天橋立'],['天橋立ビューランド 展望餐廳','天橋立ビューランド'],['INE CAFE 伊根舟屋 (午後茶)','INE CAFE 伊根']], d: [['✨ 晚上與思羽在日本讀書的同學聚餐','京都駅 居酒屋'],['串八 京都駅八条口','串八 京都駅八条口店'],['鳥貴族 京都駅八条口','鳥貴族 京都駅八条口店'],['かに家 京都店 (螃蟹會席)','かに家 京都店'],['京都ポルタ 餐廳街','京都ポルタ']] },
+      // Day 10: 任天堂博物館 (11:00-11:30入場) + 宇治
+      { b: [['小川珈琲 京都駅店','小川珈琲 京都駅店'],['進々堂 JR京都駅','進々堂 JR京都駅'],['志津屋 京都駅店','志津屋 京都駅店'],['イノダコーヒ 八条口支店','イノダコーヒ 八条口支店'],['松屋 京都駅八条口','松屋 京都駅八条口店']], l: [['任天堂博物館 はてなバーガー (館內午餐)','ニンテンドーミュージアム'],['中村藤吉 平等院店 (抹茶甜點至17:00)','中村藤吉 平等院店'],['中村藤吉本店 宇治 (抹茶蕎麥)','中村藤吉本店 宇治'],['伊藤久右衛門 宇治本店','伊藤久右衛門 宇治本店'],['鮎宗 宇治川畔 (鰻魚茶蕎麥)','鮎宗 宇治']], d: [['京都拉麺小路','京都拉麺小路'],['かつくら 京都駅ビル店','かつくら 京都駅ビル店'],['東洋亭 京都ポルタ店','グリルキャピタル東洋亭 ポルタ店'],['鳥貴族 京都駅八条口','鳥貴族 京都駅八条口店'],['イオンモールKYOTO 超市與美食街','イオンモールKYOTO']] },
+      // Day 11: 清晨無人清水寺 + 產寧坂二寧坂 + 祇園
+      { b: [['イノダコーヒ 清水支店','イノダコーヒ 清水支店'],['前田珈琲 高台寺店','前田珈琲 高台寺店'],['% Arabica 京都東山','アラビカ 京都 東山'],['星巴克 京都二寧坂茶屋','スターバックス 京都二寧坂'],['志津屋 京都駅 (早鳥外帶)','志津屋 京都駅店']], l: [['阿古屋茶屋 二寧坂 (茶泡飯自助)','阿古屋茶屋 二寧坂'],['總本家 ゆどうふ 奥丹清水 (湯豆腐)','奥丹清水'],['ひさご 親子丼 (東山人氣老店)','ひさご 京都 東山'],['Gion Duck Noodles 祇園','Gion Duck Noodles 京都'],['麺屋 猪一 河原町 (白醬油拉麵)','麺屋 猪一 京都']], d: [['柚子元 先斗町 (柚子豬肉鍋)','柚子元 先斗町店'],['侘家古暦堂 祇園 (炭火燒鳥)','侘家古暦堂 祇園'],['かつくら 三条本店 (炸豬排)','かつくら 三条本店'],['鳥貴族 京都駅八条口','鳥貴族 京都駅八条口店'],['京都站周邊超市採買','イオンモールKYOTO']] },
+      // Day 12: 清晨05:20利木津巴士飛沖繩 + 單軌沿線 (牧志/首里/國際通)
+      { b: [], l: [['ポーたま 牧志市場店 (豬肉蛋飯糰)','ポーたま 牧志市場店'],['OKINAWA SOBA EIBUN (沖繩麵)','OKINAWA SOBA EIBUN'],['第一牧志公設市場 2F 食堂','第一牧志公設市場'],['花笠食堂 那霸平和通','花笠食堂 那覇'],['暖暮拉麵 那霸牧志店','暖暮 那覇牧志店']], d: [['まつもと 那霸 (阿古豬涮涮鍋)','まつもと 那覇 アグー豚'],['我那覇豚肉店 (阿古豬燒肉)','我那覇豚肉店'],['ゆうなんぎい 國際通 (沖繩鄉土料理)','ゆうなんぎい 那覇'],['国際通り 屋台村','国際通り 屋台村'],['鉄板焼 碧 国際通り (指定阿古豬/龍蝦)','鉄板焼 碧 国際通り']] },
+      // Day 13: 早班機返台（05:45 單軌首班往機場）
       { b: [['ポーたま 那覇空港店','ポーたま 那覇空港'],['ロイヤルホスト 那覇空港','ロイヤルホスト 那覇空港'],['A&W 那覇空港店','A&W 那覇空港店'],['那覇空港 沖繩麵輕食','那覇空港 レストラン'],['7-11 那覇空港','那覇空港']], l: [['桃園機場 T2 B2 美食街','桃園國際機場第二航廈 美食'],['華泰名品城 美食街 (高鐵桃園)','華泰名品城 美食'],['高鐵桃園站 高鐵便當','高鐵桃園站'],['環球購物中心 新左營車站','Global Mall 環球新左營車站'],['新光三越 左營店美食街','新光三越 高雄左營店']], d: [] }
     ];
 
@@ -1074,17 +1185,17 @@
         ]
       },
       {
-        day: 2, date: '2027/01/14 (四)', shortDate: '1/14', city: '常滑・名古屋', title: '波音博物館・招財貓＆移防名古屋',
+        day: 2, date: '2027/01/14 (四)', shortDate: '1/14', city: '常滑・名古屋', title: '波音博物館・常滑・則武之森＆榮商圈夜景',
         weatherEmoji: '☀️', temp: '2–10°C', alt: '15 m', feel: '晴朗但沿海與夜景區有風',
-        outfit: '透氣薄長袖 + 防風外套 + 輕量圍巾（大須商店街有遮棚好逛易發熱，傍晚 Oasis 21 夜景再圍圍巾）',
-        planB: '改逛名古屋車站地下街 ESCA 與 JR Gate Tower。',
+        outfit: '透氣薄長袖 + 防風外套 + 輕量圍巾（則武之森室內好逛易發熱，傍晚 Oasis 21 夜景再圍圍巾）',
+        planB: '則武之森與榮地下街全室內不受天氣影響，亦可順逛名驛地下街 ESCA。',
         coords: { lat: 35.170, lng: 136.881 }, particles: ['🐱', '✨', '🐾'], stampEmoji: '🐱', tenkiQ: '名古屋',
         events: [
           { time: '10:00 - 11:30', title: 'FLIGHT OF DREAMS 波音博物館', transport: '🚶 步行連通道', hours: '10:00–17:00', desc: '退房寄放行李後，近距離欣賞波音 787 初號機與西雅圖主題區。', mapQuery: 'FLIGHT OF DREAMS' },
-          { time: '11:40 - 12:30', title: '常滑招財貓通＆巨大守護貓「とこにゃん」', transport: '🚃 名鐵空港線 (2站)', hours: '戶外全天開放', desc: '快閃打卡超巨守護貓「とこにゃん」與復古紅磚陶瓷巷弄。', mapQuery: 'とこなめ招き猫通り' },
-          { time: '12:35 - 13:20', title: '名鐵特急前往名古屋站＆寄放行李午餐', transport: '🚄 名鐵 μ-SKY / 特急', longRail: true, hours: '名鐵特急約每 15–30 分一班', desc: '由常滑直奔名古屋車站（約 35 分），寄放行李並於名驛享用午餐。', mapQuery: '名古屋駅 太閤通口' },
-          { time: '14:15 - 17:00', title: '大須觀音＆大須商店街', transport: '🚇 地鐵鶴舞線', hours: '商店街多 10:00–20:00', desc: '全天候拱廊逛街吃炸雞、鯛魚燒、古著店與電器街。', mapQuery: '大須観音' },
-          { time: '17:30 - 20:00', title: '榮商圈 Oasis 21 夜景＆世界山將晚餐', transport: '🚇 地鐵名城線', hours: 'Oasis 21 10:00–21:00', desc: '登上水之宇宙船拍中部電力塔夜景，大啖世界山將夢幻手羽先。', mapQuery: 'オアシス21' }
+          { time: '11:45 - 13:45', title: '常滑招財貓通＆陶瓷散步道（含午餐）', transport: '🚃 名鐵空港線 (2站)', hours: '戶外全天開放（工坊多 10:00–17:00）', desc: '打卡巨大守護貓「とこにゃん」、漫步復古紅磚陶瓷巷弄並於常滑享用午餐。', mapQuery: 'とこなめ招き猫通り' },
+          { time: '14:07 - 14:40', title: '搭 14:07 名鐵 μ-SKY 往名古屋＆龜島放行李', transport: '🚄 名鐵 μ-SKY 特急', longRail: true, hours: '14:07 發車（約 30–35 分抵名鐵名古屋）', desc: '搭乘 14:07 μ-SKY 直奔名古屋站，先至龜島 Airbnb 放行李辦理入住。', mapQuery: '亀島駅 名古屋' },
+          { time: '15:15 - 17:15', title: '則武之森＆蔦屋書店巨型書牆', transport: '🚶 步行 / 地鐵', hours: '10:00–21:00', desc: '從龜島步行輕鬆逛明治紅磚陶瓷公園，朝聖爆紅鏡面天花板巨型書牆並順逛超市。', mapQuery: 'イオンモール Nagoya Noritake Garden' },
+          { time: '17:45 - 20:15', title: '榮商圈 Oasis 21 夜景＆晚餐', transport: '🚇 地鐵東山線', hours: 'Oasis 21 10:00–21:00', desc: '登上水之宇宙船拍中部電力塔夜景，晚餐可順吃榮區人氣拉麵「麺処ぐり虎」或夢幻手羽先。', mapQuery: 'オアシス21' }
         ]
       },
       {
@@ -1101,57 +1212,59 @@
         ]
       },
       {
-        day: 4, date: '2027/01/16 (六)', shortDate: '1/16', city: '名古屋港・熱田神宮', title: '名古屋港水族館＆天黑前參拜熱田神宮',
-        weatherEmoji: '☁️', temp: '2–9°C', alt: '5 m', feel: '港邊海豚秀與甲板海風刺骨',
-        outfit: '防風羽絨衣 + 毛帽 + 手套 + 暖暖包（水族館室內溫暖，但海豚秀戶外觀眾席與熱田神宮樹蔭下相當冷）',
-        planB: '水族館幾乎為室內空間，搭配 JETTY 商場完全不怕下雨。',
+        day: 4, date: '2027/01/16 (六)', shortDate: '1/16', city: '熱田神宮・名古屋港', title: '熱田神宮晨間參拜＆名古屋港全天・摩天輪夜景',
+        weatherEmoji: '☁️', temp: '2–9°C', alt: '5 m', feel: '清晨神宮樹蔭偏冷、港邊海風刺骨',
+        outfit: '防風羽絨衣 + 毛帽 + 手套 + 暖暖包（水族館室內溫暖，但海豚秀戶外觀眾席與傍晚摩天輪港邊風大）',
+        planB: '水族館幾乎為室內空間，搭配 JETTY 商場與名驛地下街完全不怕下雨。',
         coords: { lat: 35.090, lng: 136.878 }, particles: ['🫧', '🐟', '🐬'], stampEmoji: '🐋', tenkiQ: '名古屋港',
         events: [
-          { time: '08:45 - 09:25', title: '前往名古屋港水族館', transport: '🚇 地鐵名港線', hours: '車程約 35 分鐘', desc: '搭名港線至終點「名古屋港站」，開館搶先入館！', mapQuery: '名古屋港水族館' },
-          { time: '09:30 - 12:30', title: '南館＆北館（虎鯨・白鯨・海豚秀）', transport: '🚶 館內參觀', hours: '09:30–17:00（最終入館 16:00）', desc: '必看超壯觀沙丁魚龍捲風與戶外大水池海豚表演。', mapQuery: '名古屋港水族館' },
-          { time: '12:40 - 14:20', title: 'JETTY 午餐＆南極觀測船富士號', transport: '🚶 港邊散步', hours: '富士號 09:30–17:00', desc: '精準控制用餐與參觀破冰船時間，確保 15:00 前抵達熱田神宮。', mapQuery: '南極観測船ふじ' },
-          { time: '15:00 - 16:45', title: '熱田神宮參拜（16:30 授與所關閉前）', transport: '🚇 名城線轉乘', hours: '境內全天／授與所 08:30–16:30', desc: '趁 16:30 授與所打烊及天黑前完成參拜與求御守。', mapQuery: '熱田神宮' },
-          { time: '17:15 - 19:00', title: 'あつた蓬萊軒 炭火鰻魚飯三吃晚餐', transport: '🚶 神宮周邊步行', hours: '16:30–20:30（L.O.）', desc: '天黑後享用名古屋最經典炭火鰻魚飯三吃。', mapQuery: 'あつた蓬莱軒 神宮店' }
+          { time: '08:30 - 10:00', title: '熱田神宮晨間參拜（週末環保一日券）', transport: '🚇 地鐵名城線', hours: '境內全天／授與所 08:30–16:30', alertNote: '🎫 今日購買「名古屋地鐵週末環保一日券（ドニチエコきっぷ ¥620）」，享交通吃到飽與名古屋港設施門票折抵！', desc: '一早 08:30 先參拜熱田神宮，遊客較少、千年森林參道清幽舒適。', mapQuery: '熱田神宮' },
+          { time: '10:15 - 12:30', title: '名古屋港水族館（虎鯨・白鯨・海豚秀）', transport: '🚇 名城線轉名港線', hours: '09:30–17:00（最終入館 16:00）', desc: '約 10:15 搭地鐵直達「名古屋港站」，參觀超壯觀沙丁魚龍捲風、虎鯨與戶外海豚表演。', mapQuery: '名古屋港水族館' },
+          { time: '12:30 - 13:45', title: 'JETTY 美食廣場午餐（憑水族館票根）', transport: '🚶 港邊步行', hours: '11:00–20:00', desc: '中午憑水族館票根出館至鄰近的 JETTY 美食廣場輕鬆用餐。', mapQuery: 'JETTY 名古屋港' },
+          { time: '13:50 - 16:30', title: '南極觀測船富士號＆名古屋港口塔', transport: '🚶 港區散步', hours: '09:30–17:00（最終入場 16:30）', desc: '登船探索南極破冰船富士號艦橋，並登上名古屋港口塔展望室眺望伊勢灣。', mapQuery: '南極観測船ふじ' },
+          { time: '16:45 - 18:00', title: '名古屋港海洋火車樂園摩天輪看夜景', transport: '🚶 港邊步行', hours: '週末多至 20:00（視冬季天候調整）', desc: '傍晚搭乘中部最大摩天輪欣賞名古屋港浪漫黃昏與港灣燈火夜景。', mapQuery: '名古屋港シートレインランド' },
+          { time: '18:30 - 20:30', title: '返回名古屋車站周邊晚餐與採買', transport: '🚇 地鐵名港線轉乘', hours: '名驛餐廳多至 22:00', desc: '結束港區行程返回名古屋站周邊吃晚餐，順逛超市採買補給品。', mapQuery: '名古屋駅' }
         ]
       },
       {
-        day: 5, date: '2027/01/17 (日)', shortDate: '1/17', city: '名古屋市區', title: '名古屋城・科學館與文青巡禮',
-        weatherEmoji: '☀️', temp: '1–9°C', alt: '15 m', feel: '冬陽乾冷舒適',
-        outfit: '毛衣 + 保暖大衣 + 厚襪子 + 好脫鞋（本丸御殿需脫鞋、科學館零下 30°C 體驗室腳部較冷）',
-        planB: '科學館與則武之森蔦屋書店皆為極佳室內景點。',
-        coords: { lat: 35.185, lng: 136.899 }, particles: ['🔭', '🌟', '✨'], stampEmoji: '🔭', tenkiQ: '名古屋',
+        day: 5, date: '2027/01/17 (日)', shortDate: '1/17', city: '名古屋（伏見・大須）', title: '名古屋市科學館（15:20 天文館）＆大須商店街',
+        weatherEmoji: '☀️', temp: '1–9°C', alt: '15 m', feel: '冬陽乾冷舒適，室內展館與拱廊好逛',
+        outfit: '毛衣 + 保暖大衣 + 厚襪子（科學館零下 30°C 極寒體驗室與大須傍晚較冷）',
+        planB: '科學館為全室內展館、大須商店街全程有遮雨棚，雨天完全不受影響。',
+        coords: { lat: 35.165, lng: 136.899 }, particles: ['🔭', '🌟', '✨'], stampEmoji: '🔭', tenkiQ: '名古屋',
         events: [
-          { time: '09:15 - 11:30', title: '名古屋城＆金鯱橫丁', transport: '🚇 地鐵名城線', hours: '09:00–16:30（最終入場 16:00）', desc: '參觀華麗本丸御殿金碧輝煌障壁畫與金鯱屋頂。', mapQuery: '名古屋城' },
-          { time: '12:30 - 15:00', title: '名古屋市科學館（世界最大天文館）', transport: '🚇 地鐵鶴舞線', hours: '09:30–17:00（最終入館 16:30）', desc: '體驗直徑 35 公尺巨蛋星空與零下 30 度極寒體驗室。', mapQuery: '名古屋市科学館' },
-          { time: '15:30 - 17:30', title: '則武之森＆蔦屋書店巨型書牆', transport: '🚶 步行 / 地鐵', hours: '10:00–21:00', desc: '漫步紅磚陶瓷公園，拍下爆紅鏡面天花板書牆打卡照。', mapQuery: 'イオンモール Nagoya Noritake Garden' },
-          { time: '18:30 - 20:30', title: '千里馬藥局補貨＆整理雪國行李', transport: '🚶 步行', hours: '09:00–21:30', desc: '為明天前往飛驒高山雪國做好防寒裝備打包。', mapQuery: '千里馬薬局 駅西店' }
+          { time: '09:30 - 12:30', title: '名古屋市科學館（週末環保一日券）', transport: '🚇 地鐵東山線／鶴舞線', hours: '09:30–17:00（最終入館 16:30）', desc: '使用名古屋地鐵週末環保一日券入館享優惠。開館即入內體驗零下 30 度極寒室、龍捲風與放電實驗。', mapQuery: '名古屋市科学館' },
+          { time: '12:30 - 14:45', title: '伏見／白川公園周邊午餐＆館內續逛', transport: '🚶 周邊步行', hours: '周邊餐廳多 11:00–14:30', desc: '於科學館或伏見周邊吃午餐後，再回館內補足想看的常設展廳。', mapQuery: '伏見駅 名古屋' },
+          { time: '15:20 - 16:10', title: '世界最大巨蛋天文館投影（已預約場次）', transport: '🚶 館內 6 樓入口', hours: '15:20–16:10（務必 15:05 前抵達 6 樓入口）', alertNote: '⚠️ 已持有 15:20 天文館門票！請務必於開演前 15 分鐘（15:05）抵達 6 樓入口排隊入場，遲到無法進場。', desc: '在直徑 35 公尺世界最大巨蛋下欣賞極致震撼星空投影。', mapQuery: '名古屋市科学館' },
+          { time: '16:30 - 20:00', title: '大須觀音＆大須商店街晚餐散策', transport: '🚶 步行約 10 分 / 🚇 地鐵', hours: '商店街多 10:00–20:00', desc: '散場後散步逛大須商店街，17:00 剛好銜接人氣老店「すゞ家 赤門店」炸豬排晚餐，晚上回住宿整理雪國行李！', mapQuery: '大須商店街' }
         ]
       },
       {
-        day: 6, date: '2027/01/18 (一)', shortDate: '1/18', city: '犬山城・飛驒高山', title: '國寶犬山城＆鵜沼轉特急前進高山',
+        day: 6, date: '2027/01/18 (一)', shortDate: '1/18', city: '犬山城・飛驒高山', title: '國寶犬山城・鰻與釜飯九＆搭特急前進高山',
         weatherEmoji: '❄️', temp: '-4–2°C', alt: '560 m', feel: '進入山區雪國極寒',
         outfit: '發熱衣褲 + 中層刷毛 + 防水羽絨外套 + 側拉鍊防水防滑雪靴 + 毛帽與觸控手套（犬山城需脫鞋爬陡梯）',
-        planB: '犬山老街吃完五平餅可直接提早至新鵜沼轉 JR 特急前往高山泡湯。',
+        planB: '犬山老街吃完午餐可直接提早搭 JR 特急前往高山入住休息。',
         coords: { lat: 36.140, lng: 137.251 }, particles: ['🏯', '❄️', '⛄'], stampEmoji: '🏯', tenkiQ: '高山',
         events: [
-          { time: '08:15 - 09:00', title: '搭名鐵前往國寶犬山城', transport: '🚃 名鐵犬山線特急', hours: '車程約 30 分鐘', desc: '將大行李寄放車站或 ecbo cloak，輕裝登上木造現存天守閣。', mapQuery: '犬山城' },
-          { time: '09:00 - 12:15', title: '犬山城＆城下町・三光稻荷神社', transport: '🚶 步行散步', hours: '09:00–17:00（最終入場 16:30）', desc: '拍滿牆愛心繪馬，邊走邊吃串燒與手工五平餅。', mapQuery: '犬山城下町' },
-          { time: '12:45 - 15:15', title: '名鐵新鵜沼步行轉 JR 鵜沼站 ➔ 特急飛驒號抵高山', transport: '🚄 名鐵轉 JR 特急ひだ', longRail: true, hours: '特急飛驒號約每 1–2 小時一班', desc: '犬山無 JR 站，搭名鐵 1 站至新鵜沼步行 3 分轉「JR 鵜沼站」，搭特急飛驒號直達銀白高山！', mapQuery: '高山駅' },
-          { time: '15:30 - 17:00', title: '入住高山站前飯店＆17:00 前漫步上三之町老街', transport: '🚶 步行散步', hours: '老街冬季多 16:30–17:00 打烊', desc: '放完行李立刻趁天黑打烊前拍雪景木造老街。', mapQuery: '高山 古い町並み' },
-          { time: '17:30 - 19:30', title: '飛驒豬炭火燒肉／朴葉味噌晚餐', transport: '🚶 步行', hours: '多數餐廳 17:00–21:00', desc: '入夜後進暖呼呼餐廳大啖飛驒豬朴葉味噌料理。', mapQuery: '脇屋 高山' }
+          { time: '08:15 - 09:00', title: '退房寄放行李＆搭名鐵往國寶犬山城', transport: '🚃 名鐵犬山線特急', hours: '車程約 30 分鐘', desc: '從龜島退房並將大行李寄放車站或 ecbo cloak，搭名鐵輕裝前往犬山城。', mapQuery: '犬山城' },
+          { time: '09:00 - 11:10', title: '犬山城＆三光稻荷神社・城下町', transport: '🚶 步行散步', hours: '09:00–17:00（最終入場 16:30）', desc: '登上現存木造天守閣眺望木曾川，拍滿牆愛心繪馬與江戶風城下町。', mapQuery: '犬山城下町' },
+          { time: '11:15 - 12:30', title: '午餐：鰻與釜飯九（うなぎと釜めし 九）', transport: '🚶 城下町步行', hours: '11:00–15:00', desc: '11:15 準時享用超人氣鰻魚與釜飯料理，補充滿滿能量準備上山！', mapQuery: 'うなぎと釜めし 九 犬山' },
+          { time: '13:00 - 16:00', title: '取行李＆搭 JR 特急飛驒號前往高山', transport: '🚄 JR 特急ひだ', longRail: true, hours: '特急飛驒號約每 1–2 小時一班（建議預訂指定席）', desc: '取行李後搭 JR 特急飛驒號一路北上進入銀白飛驒高山（若從犬山出發可由新鵜沼步行轉 JR 鵜沼站上車）。', mapQuery: '高山駅' },
+          { time: '16:15 - 18:30', title: '入住高山站前飯店＆駿河屋 Asumo 店採買食材', transport: '🚶 步行 / 🚌 公車', hours: '駿河屋アスモ店 09:30–20:00', desc: '入住 RESIDENCE HOTEL 高山站前，可順拍黃昏雪景老街，並至駿河屋 Asumo 店採買在地食材回飯店輕鬆享用晚餐。', mapQuery: '駿河屋アスモ店 高山' }
         ]
       },
       {
-        day: 7, date: '2027/01/19 (二)', shortDate: '1/19', city: '白川鄉合掌村', title: '童話雪境・白川鄉合掌村一日遊',
+        day: 7, date: '2027/01/19 (二)', shortDate: '1/19', city: '白川鄉合掌村・高山', title: '童話雪境白川鄉＆午後彈性飛驒古川',
         weatherEmoji: '❄️', temp: '-6–0°C', alt: '500 m', feel: '積雪深厚非常寒冷',
         outfit: '排汗發熱衣 + 刷毛中層 + 長版防水羽絨 + 發熱褲與防風防水褲 + 防水高筒雪靴 + 簡易冰爪 + 足部暖暖包',
-        planB: '大雪時進和田家古民宅或落人咖啡圍爐喝紅豆湯取暖。',
+        planB: '大雪時進和田家古民宅或落人咖啡圍爐取暖，下午可視天候直接留高山逛街。',
         coords: { lat: 36.257, lng: 136.906 }, particles: ['❄️', '🌨️', '⛄'], stampEmoji: '🏡', tenkiQ: '白川郷',
         events: [
-          { time: '08:50 - 09:40', title: '高山濃飛巴士 ➔ 白川鄉', transport: '🚌 預約制濃飛巴士', longRail: true, hours: '車程約 50 分鐘（需提前預約）', desc: '從高山站旁巴士中心出發，穿越雪白山林隧道直達世界遺產。', mapQuery: '白川郷バスターミナル' },
-          { time: '10:00 - 11:30', title: '城山天守閣展望台俯瞰合掌村', transport: '🚌 接駁車 / 步行', hours: '展望台全天／接駁車 09:00–16:00', desc: '拍下最經典的薑餅屋全景明信片視角。', mapQuery: '城山天守閣展望台' },
-          { time: '11:45 - 14:45', title: '和田家、三小屋＆落人咖啡', transport: '🚶 雪地慢步', hours: '和田家 09:00–17:00', desc: '參觀百年茅草屋結構，品嚐地爐暖胃咖哩與烤麻糬紅豆湯。', mapQuery: '白川郷 和田家' },
-          { time: '15:15 - 16:05', title: '濃飛巴士返回高山站＆高山拉麵晚餐', transport: '🚌 濃飛巴士', longRail: true, hours: '車程約 50 分鐘', desc: '回到高山品嚐熱騰騰的麵屋 Shirakawa 高山拉麵。', mapQuery: '高山駅' }
+          { time: '08:30 - 09:20', title: '高山濃飛巴士 ➔ 白川鄉合掌村', transport: '🚌 預約制濃飛巴士', longRail: true, hours: '08:30 發車（車程約 50 分，需提前預約）', desc: '從飯店旁高山濃飛巴士中心出發，穿越雪白山林隧道直達世界遺產。', mapQuery: '白川郷バスターミナル' },
+          { time: '09:30 - 12:30', title: '城山天守閣展望台＆合掌村聚落散策', transport: '🚌 接駁車 / 🚶 雪地慢步', hours: '展望台全天／和田家 09:00–17:00', desc: '先登展望台拍經典薑餅屋全景明信片視角，再逛和田家、三小屋與落人咖啡取暖。', mapQuery: '城山天守閣展望台' },
+          { time: '12:40 - 13:30', title: '濃飛巴士返回高山站', transport: '🚌 預約制濃飛巴士', longRail: true, hours: '車程約 50 分鐘，預計 13:30 返抵高山', desc: '搭車返回高山站，留出充裕的午後彈性時間。', mapQuery: '高山駅' },
+          { time: '14:00 - 17:00', title: '【彈性】飛驒古川散步 或 高山老街散策', transport: '🚃 JR 高山本線 (15分) / 🚶 步行', hours: '白壁土藏街全天／老街多至 17:00', desc: '依體力與天候彈性決定搭 JR 15 分鐘去飛驒古川逛白壁土藏街＆《你的名字》車站，或留在高山漫步老街。', mapQuery: '飛騨古川駅' },
+          { time: '17:30 - 19:30', title: '高山超市採買晚餐＆整理早班退房行李', transport: '🚶 步行', hours: '駿河屋アスモ店 09:30–20:00', desc: '傍晚在高山超市採買晚餐食材或熟食回飯店享用，順便打包好隔天 06:30 退房寄放的大行李！', mapQuery: '駿河屋アスモ店 高山' }
         ]
       },
       {
@@ -1161,15 +1274,15 @@
         planB: '若強風導致纜車停駛，改至平湯溫泉泡雪見露天湯屋。',
         coords: { lat: 36.283, lng: 137.573 }, particles: ['❄️', '🚠', '🏔️'], stampEmoji: '🚠', tenkiQ: '新穂高',
         events: [
-          { time: '06:54 - 08:46', title: '高山站 ➔ 濃飛巴士直達新穗高空中纜車', transport: '🚌 濃飛巴士 平湯・新穗高線', longRail: true, hours: '06:54 高山站東口步行 381m ➔ 5番乘場 07:00 發車 (¥2,200) ➔ 08:45 公車站 / 08:46 纜車站', desc: '前門上車，經朴之木平、久手高原、中尾燒岳登山口皆為直達車途中免下車。', mapQuery: '新穂高ロープウェイ' },
-          { time: '09:00 - 12:34', title: '新穗高雙層纜車＆西穗高口雪廊展望台', transport: '🚠 雙層高空纜車', hours: '冬季 09:00–16:00（上行末班 15:30）', alertNote: '⚠️ 冬季首班 09:00；第一纜車每小時 00/30 分、第二纜車 15/45 分。務必 12:00 前從西穗高口搭第二纜車下山（最晚 12:15 第二纜車 ➔ 12:30 第一纜車 ➔ 12:34 抵山腳；人多建議 11:45 下山）', desc: '直登標高 2,156 公尺展望台，360 度眺望北阿爾卑斯雪峰！', mapQuery: '西穂高口駅' },
-          { time: '12:53 - 14:36', title: '濃飛巴士返回高山站（留約 1 小時取行李買便當）', transport: '🚌 濃飛巴士 (¥2,200)', longRail: true, hours: '12:55 新穗高發車 ➔ 14:31 抵高山濃飛巴士中心 ➔ 14:36 回高山站', desc: '準時搭上 12:55 班次，14:36 抵高山站後從容取行李、買鐵路便當。', mapQuery: '高山駅' },
+          { time: '06:30 - 08:46', title: '06:30 退房寄放行李 ➔ 搭 07:00 濃飛巴士往新穗高', transport: '🚌 濃飛巴士 平湯・新穗高線', longRail: true, hours: '06:30 櫃台寄放 ➔ 5番乘場 07:00 發車 (¥2,200) ➔ 08:46 抵纜車站', alertNote: '✅ 已確認 RESIDENCE HOTEL 高山站前櫃台可寄放行李！06:30 退房寄放後步行至 5 番乘場搭 07:00 直達車，14:36 回高山再取件。', desc: '前門上車，經朴之木平、久手高原、中尾燒岳登山口皆為直達車途中免下車。', mapQuery: '新穂高ロープウェイ' },
+          { time: '09:00 - 12:34', title: '新穗高雙層纜車＆西穗高口雪廊展望台', transport: '🚠 雙層高空纜車', hours: '冬季 09:00–16:00（上行末班 15:30）', alertNote: '⚠️ 冬季首班 09:00；第一纜車每小時 00/30 分、第二纜車 15/45 分。最晚 12:15 搭第二纜車下山 ➔ 12:30 第一纜車 ➔ 12:34 抵山腳（人多建議 11:45 下山）', desc: '直登標高 2,156 公尺展望台，360 度眺望北阿爾卑斯雪峰！', mapQuery: '西穂高口駅' },
+          { time: '12:55 - 14:36', title: '濃飛巴士返回高山站＆回飯店取行李買便當', transport: '🚌 濃飛巴士 (¥2,200)', longRail: true, hours: '12:55 新穗高發車 ➔ 14:31 抵巴士中心 ➔ 14:36 回高山站', desc: '準時搭上 12:55 班次，14:36 抵高山站後回 RESIDENCE HOTEL 領取寄放行李並買鐵路便當。', mapQuery: '高山駅' },
           { time: '15:34 - 19:17', title: 'JR 特急飛驒 36 號一班車直達京都', transport: '🚄 JR 特急ひだ 36號', longRail: true, hours: '15:34 高山發 ➔ 19:17 京都着（每日僅一班）', desc: '車程近 4 小時直達京都，推薦預約右側風景席！', mapQuery: '京都駅' },
           { time: '19:30 - 20:15', title: '入住京都櫻花台酒店 (Sakura Terrace)', transport: '🚶 步行 / 地鐵九條', hours: '大浴場開放至 24:00', desc: 'Check-in 後享受飯店免費迎賓飲品與大浴場消除疲勞。', mapQuery: 'サクラテラス 京都' }
         ]
       },
       {
-        day: 9, date: '2027/01/21 (四)', shortDate: '1/21', city: '海之京都・天橋立與伊根', title: '京都觀光巴士團・天橋立＆伊根舟屋',
+        day: 9, date: '2027/01/21 (四)', shortDate: '1/21', city: '海之京都・天橋立與伊根', title: '天橋立＆伊根舟屋巴士團・晚上同學聚餐',
         weatherEmoji: '🌧️', temp: '1–7°C', alt: '130 m', feel: '日本海側易起風飄雨、吊椅全露空',
         outfit: '防風防水連帽外套 + 防風長褲 + 手套 + 耐風摺疊傘（搭遊覽船與吊椅直接迎海風，防風最重要）',
         planB: '若海風強勁，可轉往智恩寺喝抹茶與商店街逛街避風。',
@@ -1178,60 +1291,60 @@
           { time: '08:30 - 08:45', title: '京都站八條口觀光巴士站 (H2) 集合出發', transport: '🚌 一日遊觀光巴士', longRail: true, hours: '08:30 集合／08:45 準時發車（京都駅八条口 H2）', alertNote: '⚠️ 07:15 為大阪出發集合時間，京都團請於 08:30 集合、08:45 準時發車！', desc: '於京都站八條口 H2 搭觀光巴士直奔海之京都，免自行轉車。', mapQuery: '京都駅八条口 観光バス駐車場' },
           { time: '10:20 - 12:30', title: '天橋立展望台 View Land＆周邊散策午餐', transport: '🚠 吊椅 / 纜車', hours: '冬季 09:00–16:30（纜車/吊椅來回 ¥1,000 自費）', desc: '停留約 2 小時 10 分：登飛龍觀，逛智恩寺、迴旋橋（小天橋）、天橋立商店街並自理午餐。', mapQuery: '天橋立ビューランド' },
           { time: '13:30 - 15:30', title: '伊根灣遊覽船＆伊根舟屋自由散策', transport: '🚢 伊根灣遊覽船', hours: '遊覽船 09:00–16:00（約 25 分、船票 ¥1,200 自費）', desc: '搭船海上欣賞傳統水上舟屋群（船上蝦條 ¥100 餵海鷗），下船後漫步伊根舟屋。', mapQuery: '伊根湾めぐり遊覧船' },
-          { time: '15:30 - 17:30', title: '觀光巴士返回京都站八條口巴士站解散', transport: '🚌 一日遊觀光巴士', longRail: true, hours: '預計 17:30 返抵京都站八條口解散', desc: '專車直達京都站八條口解散，於京都車站享用晚餐後步行回櫻花台酒店。', mapQuery: '京都駅八条口' }
+          { time: '15:30 - 17:30', title: '觀光巴士返回京都站八條口巴士站解散', transport: '🚌 一日遊觀光巴士', longRail: true, hours: '預計 17:30 返抵京都站八條口解散', desc: '專車直達京都站八條口解散，準備接著赴晚上的聚餐之約。', mapQuery: '京都駅八条口' },
+          { time: '18:00 - 20:30', title: '晚餐聚會：與思羽在日本讀書的同學出去吃飯 🍽️', transport: '🚶 步行 / 🚇 京都市區移動', hours: '17:30 巴士解散後會合', desc: '晚上跟思羽在日本讀書的同學碰面吃飯敘舊聊天，度過開心的京都夜晚！', mapQuery: '京都駅' }
         ]
       },
       {
-        day: 10, date: '2027/01/22 (五)', shortDate: '1/22', city: '宇治・京都', title: '任天堂博物館＆宇治平等院抹茶巡禮',
+        day: 10, date: '2027/01/22 (五)', shortDate: '1/22', city: '宇治・京都', title: '任天堂博物館（11:00入場）＆宇治平等院抹茶巡禮',
         weatherEmoji: '☀️', temp: '1–9°C', alt: '30 m', feel: '博物館室內溫暖、宇治河岸微涼',
         outfit: '薄發熱衣 + 針織毛衣或大學T + 大衣或羽絨外套（進博物館互動體驗脫外套最輕鬆）',
-        planB: '任天堂博物館全室內，宇治可躲進中村藤吉總店品茶吃聖代。',
+        planB: '任天堂博物館全室內，宇治可躲進中村藤吉品茶吃聖代。',
         coords: { lat: 34.892, lng: 135.800 }, particles: ['🎮', '🍵', '✨'], stampEmoji: '🎮', tenkiQ: '宇治',
         events: [
-          { time: '08:45 - 09:30', title: '搭近鐵前往小倉站（任天堂博物館）', transport: '🚃 近鐵京都線', hours: '車程含步行約 30 分鐘', desc: '務必攜帶護照正本核對預約門票。', mapQuery: 'ニンテンドーミュージアム' },
-          { time: '10:00 - 13:30', title: '任天堂博物館（互動遊戲＆限定商店）', transport: '🚶 館內體驗', hours: '10:00–18:00（需帶護照核對）', desc: '玩爆巨型紅白機手把與歷代主機特展，搶購限定大抱枕！', mapQuery: 'ニンテンドーミュージアム' },
-          { time: '14:00 - 15:30', title: '抵達宇治先抽中村藤吉號碼牌 ➔ 參觀平等院', transport: '🚃 JR 奈良線 + 🚶 步行', hours: '庭園 08:30–17:30（鳳凰堂 16:00 截止）', desc: '抵達宇治後先抽抹茶店號碼牌再立刻進場參觀平等院鳳凰堂最保險。', mapQuery: '平等院' },
-          { time: '15:30 - 17:15', title: '宇治表參道抹茶聖代下午茶＆採買', transport: '🚶 表參道散步', hours: '多數店家 10:00–17:30', desc: '享用中村藤吉或伊藤久右衛門抹茶聖代，採買宇治玉露茶葉。', mapQuery: '平等院表参道' },
-          { time: '17:30 - 18:10', title: '返回京都站＆拉麵小路晚餐', transport: '🚃 JR 奈良線快速', hours: '拉麵小路 11:00–22:00', desc: '回京都車站空中徑路散步，吃碗道地拉麵小路豚骨拉麵。', mapQuery: '京都駅' }
+          { time: '09:30 - 10:45', title: '搭近鐵前往小倉站（任天堂博物館）', transport: '🚃 近鐵京都線', hours: '車程含步行約 30–40 分，預留安檢時間', desc: '早上不用趕太早，09:30 從櫻花台酒店出發，預留現場安檢與進場時間。', mapQuery: 'ニンテンドーミュージアム' },
+          { time: '11:00 - 14:30', title: '任天堂博物館（11:00–11:30 入場＆館內午餐）', transport: '🚶 館內體驗', hours: '已預約 11:00–11:30（JST）入場（薩爾達 40 週年特別卡面）', alertNote: '⚠️ 門票時段為 11:00–11:30！出發前務必先在購票官網完成「同行者票券分配」與「發行 QR Code」，現場一定要攜帶護照正本核對身分！', desc: '體驗巨型紅白機手把、歷代主機特展與限定商店，午餐可直接在館內餐廳解決。', mapQuery: 'ニンテンドーミュージアム' },
+          { time: '14:45 - 17:00', title: '宇治表參道・平等院＆中村藤吉平等院店', transport: '🚃 JR 奈良線 + 🚶 步行', hours: '平等院至 17:30（鳳凰堂 16:00 截止）／中村藤吉平等院店至 17:00', desc: '逛宇治表參道與宇治橋，熱門時段建議先去中村藤吉平等院店抽號碼牌，再順路參觀平等院與買抹茶伴手禮。', mapQuery: '平等院' },
+          { time: '17:15 - 18:10', title: '返回京都市區＆晚餐／超市採買', transport: '🚃 JR 奈良線快速', hours: '京都站餐廳多至 22:00', desc: '搭車返回京都站或櫻花台酒店周邊吃晚餐與逛超市採買。', mapQuery: '京都駅' }
         ]
       },
       {
-        day: 11, date: '2027/01/23 (六)', shortDate: '1/23', city: '京都市區', title: '晨間清水寺・伏見稻荷＆錦市場',
-        weatherEmoji: '☀️', temp: '0–9°C', alt: '80 m', feel: '清晨近零度、爬山微出汗、下午偏暖',
-        outfit: '排汗發熱衣 + 薄長袖 + 保暖外套 + 手套 + 舒適步行鞋',
-        planB: '錦市場與新京極通全段皆有遮雨棚，雨天照樣逛翻天。',
+        day: 11, date: '2027/01/23 (六)', shortDate: '1/23', city: '京都市區（東山・祇園）', title: '清晨無人清水寺・產寧坂二寧坂＆祇園散策',
+        weatherEmoji: '☀️', temp: '0–9°C', alt: '80 m', feel: '清晨五點近零度極冷、午後回暖',
+        outfit: '排汗發熱衣 + 保暖中層 + 長版羽絨衣 + 手套圍巾 + 防滑好走鞋（1 月石階斜坡易結霜溼滑）',
+        planB: '若遇雨雪可提早轉進高台寺、祇園茶寮或京都站地下街避雨。',
         coords: { lat: 34.994, lng: 135.785 }, particles: ['⛩️', '🌸', '✨'], stampEmoji: '🍵', tenkiQ: '京都',
         events: [
-          { time: '06:30 - 08:30', title: '清水寺晨間參拜＆二年坂三年坂', transport: '🚌 京都市巴士 206', hours: '06:00–18:00', desc: '趁人潮出現前獨享空靈木造清水舞台與石坂古街。', mapQuery: '清水寺' },
-          { time: '09:15 - 11:30', title: '伏見稻荷大社千本鳥居', transport: '🚃 京阪本線', hours: '全天 24 小時開放', desc: '穿梭綿延不絕的朱紅色千本鳥居，參拜可愛白狐繪馬。', mapQuery: '伏見稲荷大社' },
-          { time: '12:30 - 16:30', title: '錦市場＆河原町逛街血拚', transport: '🚃 京阪 / 地鐵', hours: '多數店家 09:30–17:30', desc: '京都市民的廚房大啖海鮮串燒、豆乳甜甜圈，順逛四條河原町。', mapQuery: '錦市場' },
-          { time: '18:00 - 20:30', title: '返回櫻花台酒店整理飛沖繩行李', transport: '🚇 烏丸線', hours: '末班車約 23:45', desc: '預先用壓縮袋收好厚重冬衣，把輕便春裝放到最上層！', mapQuery: 'サクラテラス 京都' }
+          { time: '05:15 - 06:00', title: '搭 206 號首班公車前往清水寺（附搭車禮儀）', transport: '🚌 京都市巴士 206 首班', hours: '約 05:31 京都站前發車（12 分至清水道 + 爬坡 10 分）', alertNote: '🚌 京都市巴士禮儀：車上手機調靜音、看影片戴耳機、不講電話、交談放低音量；背包背胸前或放膝上不擋走道、不占優先席；多採「後門上車、前門下車」，等車完全停穩再起身往前門付款並禮讓乘客先下。', desc: '05:15 從櫻花台酒店步行至京都站前搭 206 號首班車，約 06:00 準時抵達清水寺門口。', mapQuery: '清水寺' },
+          { time: '06:00 - 09:00', title: '清水寺晨間參拜（空景）＆周邊早餐', transport: '🚶 徒步參拜', hours: '06:00–18:00（御守與御朱印約 08:00 開始）', desc: '趁旅行團還沒出現前獨享無人的靜謐清水舞台、本堂與音羽瀑布，結束後在附近吃早餐喝熱飲暖身。', mapQuery: '清水寺' },
+          { time: '09:00 - 13:00', title: '產寧坂・二寧坂散策＆午餐', transport: '🚶 下坡散步', hours: '多數店家 09:30–17:30', desc: '一路往下坡逛產寧坂與二寧坂老街、挑伴手禮與吃午餐；1 月石階與斜坡可能局部結霜溼滑請留意腳下。', mapQuery: '二寧坂' },
+          { time: '13:00 - 17:30', title: '祇園老街與巷弄散策', transport: '🚶 步行散策', hours: '全天開放（店家多至 18:00–21:00）', desc: '散步至祇園感受京都傳統町家老街氛圍，傍晚燈光亮起特別有氣氛，走累就找間店喝茶休息（不排泡腳按摩）。', mapQuery: '祇園 花見小路' },
+          { time: '17:30 - 20:30', title: '晚餐＆回櫻花台酒店收行李（備戰 04:50 退房）', transport: '🚌 公車 / 🚇 地鐵', hours: '隔日 04:50 退房搭 05:20 巴士', desc: '在祇園或京都站周邊用餐，回飯店把厚重冬衣用壓縮袋收好、備妥沖繩輕裝，早點睡備戰隔天早班巴士！', mapQuery: 'サクラテラス 京都' }
         ]
       },
       {
-        day: 12, date: '2027/01/24 (日)', shortDate: '1/24', city: '沖繩那霸・波上宮與瀨長島', title: '飛抵沖繩那霸・波上宮＆瀨長島夕陽飛機',
+        day: 12, date: '2027/01/24 (日)', shortDate: '1/24', city: '京都 ➔ 沖繩那霸（單軌）', title: '05:20 利木津巴士飛沖繩・單軌首里城＆國際通',
         weatherEmoji: '☀️', temp: '16–21°C', alt: '10 m', feel: '清晨京都極冷 ➔ 沖繩溫暖如春',
         outfit: '內穿薄長袖配薄外套，最外層罩厚羽絨撐過京都清晨，抵關西機場或那霸後立刻收進壓縮袋',
-        planB: '國際通周邊市場本通有遮雨棚，或直衝 PARCO CITY 室內商場。',
+        planB: '國際通周邊市場本通有遮雨棚，或搭單軌至新都心／牧志室內商場。',
         coords: { lat: 26.212, lng: 127.679 }, particles: ['🌸', '🌺', '🌊'], stampEmoji: '🌸', tenkiQ: '那覇',
         events: [
-          { time: '05:45 - 07:05', title: 'JR 特急 Haruka 1 號直奔關西機場', transport: '🚄 JR 特急はるか 1號', longRail: true, hours: '05:45 京都發 ➔ 07:05 關西機場着', desc: '從京都站搭超人氣 Hello Kitty 特急列車直達關西機場（80 分鐘）！', mapQuery: '関西国際空港' },
-          { time: '08:20 - 10:55', title: '關西機場 KIX ➔ 那霸機場 OKA (NU001)', transport: '✈️ 日航 NU001 (2h 35m)', flightCode: 'NU001', hours: '國內線起飛前 60 分完成安檢', flightLinks: [{ label: '🛰️ Flightradar24', url: 'https://www.flightradar24.com/data/flights/nu001', style: 'bg-sky-500 text-white' }, { label: '✈️ FlightAware', url: 'https://www.flightaware.com/live/flight/JTA1', style: 'bg-indigo-500 text-white' }, { label: '🇯🇵 JAL/JTA 動態', url: 'https://www.jal.co.jp/jp/en/flight_status/', style: 'liquid-glass text-slate-800 dark:text-slate-100' }], desc: '從冬天飛進春天！脫下厚羽絨迎接 20 度沖繩海風。', mapQuery: '那覇空港' },
-          { time: '11:30 - 13:15', title: '單軌電車至飯店寄放行李＆牧志市場午餐', transport: '🚈 沖繩都市單軌電車', hours: '市場 08:00–21:00（2F 食堂 10:00–20:00）', desc: '搭 Yui-Rail 寄放行李換上春裝，吃豬肉蛋飯糰與沖繩麵。', mapQuery: 'ホテルリソルトリニティ那覇' },
-          { time: '13:45 - 15:15', title: '波上宮懸崖神社＆波之上海灘', transport: '🚶 步行 / 計程車', hours: '全天開放（授與所 09:00–17:00）', desc: '參拜矗立於珊瑚礁峭壁上的沖繩總鎮守神社，順走海灘踩沙吹海風。', mapQuery: '波上宮' },
-          { time: '15:45 - 18:15', title: '瀨長島 Umikaji Terrace 下午茶看飛機夕陽', transport: '🚌 接駁巴士 / 計程車', hours: '10:00–21:00', desc: '在純白希臘風海景露台吃幸福鬆餅，近距離看客機降落與絕美日落！', mapQuery: '瀬長島ウミカジテラス' },
-          { time: '19:00 - 21:00', title: '國際通伴手禮掃貨＆沖繩阿古豬晚餐', transport: '🚌 接駁巴士 / 🚈 單軌', hours: '店家多 10:00–22:00', desc: '狂買紅芋塔、雪鹽餅乾，晚餐大啖頂級沖繩阿古豬！', mapQuery: '国際通り' }
+          { time: '04:50 - 06:55', title: '04:50 退房 ➔ 搭 05:20 利木津巴士直奔關西機場', transport: '🚌 利木津機場巴士（預約制）', longRail: true, hours: '05:20 京都站八條口發車 ➔ 約 06:45 抵 T1 / 06:56 抵 T2', alertNote: '⚠️ 採指定座位預約制！乘車日前 1 個月（12/24 起）務必透過「発車オーライネット」或「Japan Bus Online」提前預訂 05:20 座位。', desc: '04:50 從櫻花台酒店退房步行至京都站八條口搭 05:20 利木津巴士直達關西國際機場（車程約 85–90 分）。', mapQuery: '関西国際空港' },
+          { time: '08:20 - 10:55', title: '關西機場 KIX ➔ 那霸機場 OKA (NU001)', transport: '✈️ 日航/JTA NU001 (2h 35m)', flightCode: 'NU001', hours: '國內線起飛前 60–90 分完成報到安檢', flightLinks: [{ label: '🛰️ Flightradar24', url: 'https://www.flightradar24.com/data/flights/nu001', style: 'bg-sky-500 text-white' }, { label: '✈️ FlightAware', url: 'https://www.flightaware.com/live/flight/JTA1', style: 'bg-indigo-500 text-white' }, { label: '🇯🇵 JAL/JTA 動態', url: 'https://www.jal.co.jp/jp/en/flight_status/', style: 'liquid-glass text-slate-800 dark:text-slate-100' }], desc: '從冬天飛進春天！脫下厚羽絨迎接 20 度沖繩海風，抵達後不租車、全程搭單軌輕鬆玩。', mapQuery: '那覇空港' },
+          { time: '11:30 - 13:45', title: '單軌進市區寄放行李＆牧志／國際通午餐', transport: '🚈 沖繩都市單軌電車', hours: '市場 08:00–21:00（2F 食堂 10:00–20:00）', desc: '搭 Yui-Rail 至旭橋站（Hotel Resol Trinity Naha）寄放行李換輕裝，再搭單軌往牧志／美榮橋一帶吃豬肉蛋飯糰與沖繩麵。', mapQuery: 'ホテルリソルトリニティ那覇' },
+          { time: '14:00 - 17:15', title: '單軌首里站 ➔ 首里城公園（或牧志／壺屋散策）', transport: '🚈 沖繩都市單軌電車', hours: '首里城公園 08:00–19:00（留意冬季天色較早暗）', desc: '搭單軌至首里站步行參觀首里城與金城町石疊道，或留在牧志站、壺屋陶瓷通與國際通周邊逛街買伴手禮。', mapQuery: '首里城公園' },
+          { time: '17:30 - 20:30', title: '國際通伴手禮掃貨・阿古豬晚餐＆整理行李', transport: '🚈 沖繩都市單軌電車', hours: '國際通店家多 10:00–22:00', desc: '狂買紅芋塔、雪鹽餅乾並享用阿古豬晚餐，順逛超市買零食飲料；回飯店把免稅品與大件行李一次打包好！', mapQuery: '国際通り' }
         ]
       },
       {
-        day: 13, date: '2027/01/25 (一)', shortDate: '1/25', city: '沖繩返台 ➔ 高雄', title: '那霸早班機返抵桃園＆高鐵回高雄',
+        day: 13, date: '2027/01/25 (一)', shortDate: '1/25', city: '沖繩返台 ➔ 高雄', title: '05:45 單軌首班往那霸機場＆早班機返台',
         weatherEmoji: '☀️', temp: '16–20°C', alt: '10 m', feel: '清晨涼爽舒適、返台銜接冬陽',
         outfit: '薄長袖上衣 + 好走休閒長褲 + 輕薄防風外套',
         planB: '早班機無戶外行程，直接於那霸機場國際線免稅店最後採買。',
         coords: { lat: 26.176, lng: 127.641 }, particles: ['🌺', '✈️', '🚄'], stampEmoji: '🌺', tenkiQ: '那覇',
         events: [
-          { time: '06:00 - 06:30', title: '退房搭沖繩都市單軌電車前往那霸機場', transport: '🚈 沖繩都市單軌電車', hours: '首班車約 05:30', desc: '08:30 起飛，於 06:30 前抵達那霸機場國際線航廈辦理報到託運。', mapQuery: '那覇空港' },
-          { time: '08:30 - 09:15', title: '那霸機場 OKA ➔ 桃園國際機場 T2 (NU301)', transport: '✈️ 日航 NU301 (1h 45m)', flightCode: 'NU301', hours: '起飛前 2 小時開放報到', flightLinks: [{ label: '🛰️ Flightradar24', url: 'https://www.flightradar24.com/data/flights/nu301', style: 'bg-sky-500 text-white' }, { label: '✈️ FlightAware', url: 'https://www.flightaware.com/live/flight/JTA301', style: 'bg-indigo-500 text-white' }, { label: '🛬 桃園入境', url: 'https://www.taoyuan-airport.com/flight_arrive', style: 'liquid-glass text-slate-800 dark:text-slate-100' }], desc: '上午 09:15 平安返抵台灣桃園國際機場第二航廈！', mapQuery: '桃園国際空港' },
+          { time: '05:25 - 06:10', title: '05:25 退房 ➔ 搭 05:45 旭橋站單軌首班往那霸機場', transport: '🚈 沖繩都市單軌電車（首班）', hours: '旭橋首班 05:45 發 ➔ 05:57 抵機場站（緩衝班次 06:03 / 06:18）', alertNote: '⚠️ 單軌「那霸機場站」連接國內線航廈，下車後須再步行約 5–10 分鐘至國際線航廈櫃台辦理報到與行李託運！', desc: '05:25 退房離開 Hotel Resol Trinity Naha，步行 3–5 分鐘至旭橋站搭 05:45 首班車（車程 12 分）最從容！', mapQuery: '那覇空港' },
+          { time: '08:30 - 09:15', title: '那霸機場 OKA ➔ 桃園國際機場 T2 (NU301)', transport: '✈️ 日航/JTA NU301 (1h 45m)', flightCode: 'NU301', hours: '起飛前 2 小時開放報到', flightLinks: [{ label: '🛰️ Flightradar24', url: 'https://www.flightradar24.com/data/flights/nu301', style: 'bg-sky-500 text-white' }, { label: '✈️ FlightAware', url: 'https://www.flightaware.com/live/flight/JTA301', style: 'bg-indigo-500 text-white' }, { label: '🛬 桃園入境', url: 'https://www.taoyuan-airport.com/flight_arrive', style: 'liquid-glass text-slate-800 dark:text-slate-100' }], desc: '上午 09:15 平安返抵台灣桃園國際機場第二航廈！', mapQuery: '桃園国際空港' },
           { time: '10:30 - 13:00', title: '桃園機捷轉高鐵返回高雄左營站', transport: '🚇 桃園機捷轉高鐵', longRail: true, hours: '高鐵南下約每 20–30 分一班', desc: '入境領取戰利品後搭機捷轉高鐵南下返抵高雄左營站，圓滿結束 13 天日本冒險！', extraLinks: [{ label: '🚇 桃園機捷時刻表', url: 'https://www.tymetro.com.tw/tymetro-new/tw/_pages/travel-guide/timetable.php', style: 'bg-purple-600 text-white' }, { label: '🚄 台灣高鐵時刻表', url: 'https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c', style: 'bg-orange-500 text-white' }], mapQuery: '高鐵左營站' }
         ]
       }
@@ -1240,18 +1353,18 @@
     /* [maxStayMins, travelFromPrevMins, isFixed(0/1)] */
     const TIMING_META = [
       [[165,0,0],[215,215,1],[90,35,0]],
-      [[90,10,0],[50,10,0],[45,5,0],[165,55,0],[150,30,0]],
+      [[90,10,0],[120,15,0],[33,22,1],[120,35,0],[150,30,0]],
       [[70,10,0],[180,20,0],[180,30,0],[70,15,0]],
-      [[40,10,0],[180,5,0],[100,10,0],[105,40,0],[105,30,0]],
-      [[135,20,0],[150,60,0],[120,30,0],[120,60,0]],
-      [[45,15,0],[195,0,0],[150,30,1],[90,15,0],[120,30,0]],
-      [[50,10,1],[90,20,0],[180,15,0],[50,30,1]],
-      [[112,10,1],[214,14,0],[103,19,1],[223,58,1],[45,13,0]],
-      [[15,15,1],[130,95,0],[120,60,0],[120,0,1]],
-      [[45,15,0],[210,30,0],[90,30,0],[105,0,0],[40,15,0]],
-      [[120,25,0],[135,45,0],[240,60,0],[150,90,0]],
-      [[80,15,1],[155,75,1],[105,35,0],[90,30,0],[150,30,0],[120,45,0]],
-      [[30,10,0],[45,120,1],[150,75,0]]
+      [[90,25,0],[135,15,0],[75,5,0],[160,5,0],[75,15,0],[120,30,0]],
+      [[180,20,0],[135,0,0],[50,35,1],[210,20,0]],
+      [[45,20,0],[130,0,0],[75,5,0],[180,30,1],[135,15,0]],
+      [[50,10,1],[180,10,0],[50,10,1],[180,30,0],[120,30,0]],
+      [[136,0,1],[214,14,0],[101,21,1],[223,58,1],[45,13,0]],
+      [[15,15,1],[130,95,0],[120,60,0],[120,0,1],[150,30,0]],
+      [[75,15,0],[210,15,1],[135,15,0],[55,15,0]],
+      [[45,15,1],[180,0,0],[240,0,0],[270,0,0],[180,0,0]],
+      [[125,15,1],[155,85,1],[135,35,0],[195,15,0],[180,15,0]],
+      [[45,10,1],[45,140,1],[150,75,0]]
     ];
 
     /* =========================================================
@@ -1263,7 +1376,7 @@
       { id:'rec-ng-3', region:'名古屋・常滑', name:'大須商店街（古著與小吃）', tags:['☔ 雨天備案','🛍️ 逛街血拚'], hours:'10:00–20:00', desc:'全程有雨遮拱廊！集結古著、扭蛋與排隊炸雞甜品。', mapQuery:'大須商店街' },
       { id:'rec-ng-4', region:'名古屋・常滑', name:'熱田神宮＆白鳥庭園', tags:['📸 散步拍照','⛩️ 文化體驗'], hours:'神宮全天／庭園 09:00–17:00', desc:'千年森林神宮，順遊東海最大池泉迴遊式白鳥庭園。', mapQuery:'熱田神宮' },
       { id:'rec-ng-5', region:'名古屋・常滑', name:'名古屋市科學館（世界最大天文館）', tags:['☔ 雨天備案','⛩️ 文化體驗'], hours:'09:30–17:00', desc:'直徑 35 公尺巨蛋天文館與零下 30 度極寒體驗室。', mapQuery:'名古屋市科学館' },
-      { id:'rec-ng-6', region:'名古屋・常滑', name:'綠洲21＆中部電力 MIRAI TOWER 夜景', tags:['📸 散步拍照','🌃 夜景/夕陽','🛍️ 逛街血拚'], hours:'10:00–21:00', desc: '水之宇宙船倒映閃耀電視塔，地下層有橡子共和國。', mapQuery:'オアシス21' },
+      { id:'rec-ng-6', region:'名古屋・常滑', name:'綠洲21＆中部電力 MIRAI TOWER 夜景', tags:['📸 散步拍照','🌃 夜景/夕陽','🛍️ 逛街血拚'], hours:'10:00–21:00', desc:'水之宇宙船倒映閃耀電視塔，地下層有橡子共和國。', mapQuery:'オアシス21' },
       { id:'rec-ng-7', region:'名古屋・常滑', name:'常滑陶瓷散步道＆登窯廣場', tags:['📸 散步拍照','⛩️ 文化體驗'], hours:'戶外全天（工坊 10:00–17:00）', desc:'土管坂坡道、紅磚黑瓦窯廠與隱藏版陶藝咖啡廳。', mapQuery:'やきもの散歩道 常滑' },
       { id:'rec-ng-8', region:'名古屋・常滑', name:'覺王山日泰寺文青參道', tags:['📸 散步拍照','🛍️ 逛街血拚'], hours:'10:00–18:00', desc:'藏著人氣布丁、肉桂捲、雜貨店與水果大福的緩坡街區。', mapQuery:'覚王山日泰寺' },
       { id:'rec-ng-9', region:'名古屋・常滑', name:'名古屋港花園碼頭＆南極觀測船富士號', tags:['📸 散步拍照','🌃 夜景/夕陽'], hours:'富士號 09:30–17:00', desc:'漫步海港步道，登船探索南極破冰船艦橋。', mapQuery:'名古屋港ガーデンふ頭' },
@@ -1304,12 +1417,16 @@
        ========================================================= */
     const PRETRIP_ITEMS = [
       { id: 'pre1', text: '役男短期出境線上申請（出發前 30 天內辦理）' },
-      { id: 'pre3', text: '任天堂博物館預約確認＆攜帶護照原件' },
-      { id: 'pre4', text: '吉卜力公園門票確認＆ QR Code 存入票券夾' },
-      { id: 'pre5', text: 'JR 特急飛驒 36 號＆Haruka 車票預訂確認' },
-      { id: 'pre6', text: '濃飛巴士（高山⇄白川鄉）來回預約確認' },
-      { id: 'pre7', text: 'Visit Japan Web 入境＆海關申報填寫完成' },
-      { id: 'pre8', text: '投保旅平險＋海外突發疾病醫療險' },
+      { id: 'pre3', text: '任天堂博物館（1/22 11:00–11:30）同行者票券分配、QR 發行＆帶護照正本' },
+      { id: 'pre4', text: '吉卜力公園（1/15 10:00）＆科學館天文館（1/17 15:20）門票存入票券夾' },
+      { id: 'pre5', text: 'JR 特急飛驒號（1/18 往高山、1/20 往京都）＆ 1/24 05:20 利木津巴士（12/24 起預訂）' },
+      { id: 'pre6', text: '濃飛巴士（1/19 08:30 高山⇄白川鄉）來回預約確認' },
+      { id: 'pre13', text: '奧飛驒＋新穗高雙層纜車套票購買確認（電子票需連網開啟）' },
+      { id: 'pre7', text: 'Visit Japan Web 入境＆海關申報填寫完成並截圖 QR 碼' },
+      { id: 'pre14', text: '手機綁定 Suica／ICOCA 交通卡並先儲值，開通日本 eSIM／漫遊' },
+      { id: 'pre15', text: '確認名古屋龜島 Airbnb 入住密碼、門禁與信箱取鑰匙說明' },
+      { id: 'pre16', text: '開通海外信用卡刷卡通知與 Email OTP 驗證（避免簡訊收不到）' },
+      { id: 'pre8', text: '投保旅平險＋海外突發疾病醫療險（含冬季班機延誤）' },
       { id: 'pre9', text: '下載離線地圖（Google Maps）與翻譯 App' },
       { id: 'pre10', text: '註冊 ecbo cloak 行李寄放帳號並綁定信用卡' },
       { id: 'pre11', text: '航空公司線上預辦登機（起飛前 24~48 小時）' },
@@ -1317,18 +1434,21 @@
     ];
     const PACKING_ITEMS = [
       { id: 'pk1', text: '護照正本＋役男出境核准單（紙本備份）' },
-      { id: 'pk2', text: '側拉鍊防滑防水雪靴＆簡易冰爪鞋套' },
+      { id: 'pk2', text: '側拉鍊防滑防水雪靴＆簡易冰爪鞋套（犬山、白川鄉、新穗高必備）' },
       { id: 'pk3', text: '長版防風防水羽絨衣＋排汗發熱衣褲＋刷毛中層' },
       { id: 'pk4', text: '毛帽、圍巾、觸控防水手套、口罩、貼式與足部暖暖包' },
-      { id: 'pk5', text: '日幣現金＋高回饋海外信用卡' },
+      { id: 'pk5', text: '日幣現金（含千元鈔與零錢）＋高回饋海外信用卡' },
       { id: 'pk6', text: '環保購物袋（日本超商與藥妝塑膠袋需付費）' },
-      { id: 'pk7', text: '常備藥品（腸胃藥、感冒止痛、高山巴士暈車藥）' },
+      { id: 'pk7', text: '常備藥品（腸胃藥、感冒止痛、高山巴士暈車藥、OK繃）' },
       { id: 'pk8', text: '多孔 USB 快速充電器＋行動電源（務必手提登機）' },
       { id: 'pk9', text: '輕量耐風摺疊傘（海之京都與突發雨雪必備）' },
       { id: 'pk10', text: '夾鏈袋＆濕紙巾（收納濕襪子或雪地擦拭）' },
       { id: 'pk11', text: '沖繩專用薄長袖與輕薄防風外套（20°C 跨溫差替換）' },
       { id: 'pk12', text: '手捲式真空壓縮袋（飛沖繩前收納厚羽絨省空間）' },
-      { id: 'pk13', text: '保溫瓶、太陽眼鏡（防雪地反光）與護唇/護手霜' }
+      { id: 'pk13', text: '保溫瓶、太陽眼鏡（防雪地反光）與護唇/護手霜' },
+      { id: 'pk14', text: '高保濕乳液／身體乳／人工淚液（日本冬季室內暖氣極乾燥）' },
+      { id: 'pk15', text: '眼罩、耳塞與 U 型頸枕（特急飛驒 4 小時車程＆早班機補眠）' },
+      { id: 'pk16', text: '攜帶式電子行李秤（確認日航託運與國內線限重不超重）' }
     ];
     const PHRASE_DATA = [
       { cat: '餐廳點餐', zh: '我不吃牛肉，含牛脂或牛肉高湯也不行', ja: '牛肉は食べられません。牛脂や牛肉エキスもダメです。', romaji: 'Gyūniku wa taberaremasen. Gyūshi ya gyūniku ekisu mo dame desu.' },
@@ -1368,7 +1488,13 @@
 
     document.addEventListener('DOMContentLoaded', init);
 
+    const ITINERARY_SCHEMA_VER = '2026-12-08-final-v2';
+
     function init() {
+      if (safeGetStr('jp27-itinerary-ver', '') !== ITINERARY_SCHEMA_VER) {
+        try { localStorage.removeItem('jp27-custom-times'); } catch {}
+        safeSetStr('jp27-itinerary-ver', ITINERARY_SCHEMA_VER);
+      }
       applySavedAppearance();
       applySavedRate();
       $id('time-auto-shift').checked = safeGetStr('jp27-auto-shift', '1') === '1';
@@ -1393,6 +1519,7 @@
       renderItineraryDay(currentDayIdx);
       renderTimeEditorDay(currentDayIdx);
       updateNavTimeBadge();
+      ensureDefaultTickets(false);
       renderTicketsSection();
       renderRecommendFilters();
       renderRecommendGrid();
@@ -1400,6 +1527,7 @@
       renderChecklists();
       renderShopList();
       renderInlinePhrases('全部');
+      updateGoogleTransLink();
 
       updateCountdown();
       setInterval(updateCountdown, 60000);
@@ -1987,74 +2115,258 @@
     }
 
     /* =========================================================
-       12. 🎫 票券與 QR 碼收納夾 (jp27-tickets)
+       12. 🎫 票券與 QR 碼收納夾 (jp27-tickets，內建 13 天 28 張完整票券)
        ========================================================= */
-    const getTickets = () => { const a = safeGetObj('jp27-tickets', []); return Array.isArray(a) ? a : []; };
+    const TICKET_SEED_VER = '2026-12-08-all28-v1';
+    let activeQrUploadTicketId = null;
+
+    const DEFAULT_TRIP_TICKETS = [
+      // 通用
+      { id: 'def_ic', day: '通用', title: '日本交通 IC 卡（Suica / ICOCA）', buyType: '刷 IC 卡', price: '建議儲值 ¥5,000+', ready: false, code: '', url: '', note: '手機 Apple Wallet 綁定或實體卡；適用名鐵、地鐵、JR 一般線、京都市巴士與沖繩單軌。', qr: '' },
+      { id: 'def_vjw', day: '通用', title: 'Visit Japan Web 入境＆海關 QR 碼', buyType: '行前必辦', price: '免費', ready: false, code: '', url: 'https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/', note: '出發前填寫完成並截圖 QR 碼存入此卡，1/13 抵中部機場入境審查與海關申報使用。', qr: '' },
+
+      // Day 1 (1/13)
+      { id: 'def_d1_thsr', day: 'Day 1', title: '台灣高鐵（左營 ➔ 桃園）＋桃園機捷車票', buyType: '事前預訂', price: '高鐵 NT$1,330・機捷 NT$35', ready: false, code: '', url: 'https://www.thsrc.com.tw/', note: '09:30 左右出發，目標 12:20 前抵達桃園機場第二航廈。', qr: '' },
+      { id: 'def_d1_jl8670', day: 'Day 1', title: '日航 JL8670 登機證（桃園 T2 ➔ 中部機場）', buyType: '已預約', price: '已開票', ready: true, code: 'JL8670', url: 'https://www.jal.co.jp/tw/zhtw/', note: '1/13 15:50 起飛 ➔ 19:25 抵達（13:20 開放報到託運，起飛前 24h 可線上報到）。', qr: '' },
+
+      // Day 2 (1/14)
+      { id: 'def_d2_musky', day: 'Day 2', title: '名鐵 μ-SKY 指定席車票（常滑 ➔ 名古屋）', buyType: '現場購票', price: '車資 + μ-Ticket ¥450', ready: false, code: '', url: 'https://www.meitetsu.co.jp/', note: '1/14 14:07 發車，全車指定席需加購特別車輛券 μ-Ticket（車站或線上皆可買）。', qr: '' },
+
+      // Day 3 (1/15)
+      { id: 'def_d3_ghibli', day: 'Day 3', title: '吉卜力公園門票（10:00 入場）', buyType: '已預約', price: '已購票', ready: true, code: '', url: 'https://ghibli-park.jp/', note: '1/15 10:00 入場，記得上傳電子票券 QR 碼；08:30 搭東山線轉 Linimo 出發。', qr: '' },
+      { id: 'def_d3_linimo', day: 'Day 3', title: '名古屋地鐵東山線＋Linimo 磁浮電車（來回）', buyType: '刷 IC 卡', price: '單程約 ¥690', ready: false, code: '', url: '', note: '名古屋站 ➔ 藤丘轉 Linimo 至愛・地球博紀念公園站，直接刷交通 IC 卡即可。', qr: '' },
+
+      // Day 4 (1/16)
+      { id: 'def_d4_subway', day: 'Day 4', title: '名古屋地鐵週末環保一日券（ドニチエコきっぷ）', buyType: '現場購票', price: '¥620', ready: false, code: '', url: '', note: '1/16（六）於地鐵站自動售票機購買，享全天交通吃到飽＋名古屋港設施門票折抵。', qr: '' },
+      { id: 'def_d4_port', day: 'Day 4', title: '名古屋港 4 設施共通券（水族館・富士號・港口塔）', buyType: '現場購票', price: '¥2,440（持一日券折抵）', ready: false, code: '', url: 'https://nagoyaaqua.jp/', note: '出示週末環保一日券享優惠；中午憑水族館票根可出館至 JETTY 美食廣場用餐再入館。', qr: '' },
+      { id: 'def_d4_wheel', day: 'Day 4', title: '名古屋港海洋火車樂園・摩天輪乘車券', buyType: '現場購票', price: '¥700', ready: false, code: '', url: '', note: '傍晚 16:45 左右搭乘中部最大摩天輪賞名古屋港夜景。', qr: '' },
+
+      // Day 5 (1/17)
+      { id: 'def_d5_subway', day: 'Day 5', title: '名古屋地鐵週末環保一日券（ドニチエコきっぷ）', buyType: '現場購票', price: '¥620', ready: false, code: '', url: '', note: '1/17（日）於地鐵站購買，享交通吃到飽＋科學館入場優惠。', qr: '' },
+      { id: 'def_d5_sci', day: 'Day 5', title: '名古屋市科學館＋天文館門票（15:20 場次）', buyType: '已預約', price: '¥800（已訂場次）', ready: true, code: '', url: 'https://www.ncsm.city.nagoya.jp/', note: '⚠️ 15:20–16:10 天文館投影，請務必於開演前 15 分鐘（15:05）抵達 6 樓入口排隊。', qr: '' },
+
+      // Day 6 (1/18)
+      { id: 'def_d6_inuyama', day: 'Day 6', title: '名鐵犬山線車票＆犬山城天守閣門票', buyType: '現場購票', price: '門票 ¥550', ready: false, code: '', url: '', note: '名鐵可刷 IC 卡（或買犬山城下町套票）；犬山城 09:00 開門現場購票。', qr: '' },
+      { id: 'def_d6_hida', day: 'Day 6', title: 'JR 特急飛驒號指定席（名古屋／鵜沼 ➔ 高山）', buyType: '事前預訂', price: '約 ¥6,000', ready: false, code: '', url: 'https://www.westjr.co.jp/global/tc/ticket/overview/', note: '1/18 下午北上高山，建議乘車日前 1 個月線上預訂指定席座位。', qr: '' },
+
+      // Day 7 (1/19)
+      { id: 'def_d7_shirakawa', day: 'Day 7', title: '濃飛巴士來回車票（高山 ⇄ 白川鄉）', buyType: '事前預訂', price: '來回約 ¥5,200', ready: false, code: '', url: 'https://japanbusonline.com/zh-tw', note: '⚠️ 全車預約制！1/19 08:30 高山出發、12:40 左右返回（13:30 抵高山），務必提前預訂。', qr: '' },
+      { id: 'def_d7_wada', day: 'Day 7', title: '白川鄉城山展望台接駁車＆和田家門票', buyType: '現場購票', price: '接駁 ¥200/趟・和田家 ¥400', ready: false, code: '', url: '', note: '展望台接駁巴士與百年合掌造和田家均為現場付現購票。', qr: '' },
+      { id: 'def_d7_furukawa', day: 'Day 7', title: '【彈性】JR 高山本線車票（高山 ⇄ 飛驒古川）', buyType: '現場購票', price: '單程 ¥240', ready: false, code: '', url: '', note: '1/19 下午視體力與天候彈性決定是否前往飛驒古川，現場售票機買票即可。', qr: '' },
+
+      // Day 8 (1/20)
+      { id: 'def_d8_okuhida', day: 'Day 8', title: '奧飛驒＋新穗高雙層纜車套票（含濃飛巴士來回）', buyType: '事前預訂', price: '約 ¥6,000–7,000', ready: false, code: '', url: 'https://www.nouhibus.co.jp/ch_h/', note: '⚠️ 電子票券需連網開啟！07:00 高山 5 番乘場去、12:55 新穗高回（最晚 12:15 搭第二纜車下山）。', qr: '' },
+      { id: 'def_d8_hida36', day: 'Day 8', title: 'JR 特急飛驒 36 號指定席（高山 ➔ 京都直達）', buyType: '已預約', price: '每日僅一班', ready: true, code: '', url: '', note: '1/20 15:34 高山發 ➔ 19:17 京都着，發車前確認車廂編組，推薦右側風景席。', qr: '' },
+
+      // Day 9 (1/21)
+      { id: 'def_d9_tour', day: 'Day 9', title: '天橋立＆伊根舟屋一日遊觀光巴士憑證', buyType: '已預約', price: '已預訂', ready: true, code: '', url: '', note: '1/21 08:30 京都站八條口觀光巴士站（H2）集合、08:45 準時發車，17:30 返回解散。', qr: '' },
+      { id: 'def_d9_extras', day: 'Day 9', title: '天橋立 View Land 纜車＆伊根灣遊覽船（現場自費）', buyType: '現場購票', price: '纜車 ¥1,000・遊船 ¥1,200', ready: false, code: '', url: '', note: '準備日幣現金現場購買（遊覽船上蝦條 ¥100 可餵海鷗）。', qr: '' },
+
+      // Day 10 (1/22)
+      { id: 'def_d10_nintendo', day: 'Day 10', title: '任天堂博物館門票（11:00–11:30 入場）', buyType: '已預約', price: '薩爾達 40 週年卡面', ready: true, code: '', url: 'https://museum.nintendo.com/', note: '⚠️ 出發前務必完成「同行者票券分配」與「QR Code 發行」，現場一定要帶護照正本核對！', qr: '' },
+      { id: 'def_d10_byodoin', day: 'Day 10', title: '宇治平等院庭園＆鳳凰堂拜觀券', buyType: '現場購票', price: '庭園 ¥700（鳳凰堂 +¥300）', ready: false, code: '', url: '', note: '庭園至 17:30（鳳凰堂內部參觀 16:00 截止），建議先抽中村藤吉號碼牌再入場。', qr: '' },
+
+      // Day 11 (1/23)
+      { id: 'def_d11_kiyomizu', day: 'Day 11', title: '清水寺參拜券＆京都市巴士 206 號車資', buyType: '現場購票', price: '門票 ¥500・公車 ¥230', ready: false, code: '', url: '', note: '05:15 出發搭約 05:31 首班 206 號公車（刷 IC 卡），06:00 開門現場購票進入清水寺。', qr: '' },
+
+      // Day 12 (1/24)
+      { id: 'def_d12_limo', day: 'Day 12', title: '京都站八條口 ➔ 關西機場 05:20 利木津巴士', buyType: '事前預訂', price: '約 ¥2,800', ready: false, code: '', url: 'https://japanbusonline.com/zh-tw', note: '⚠️ 指定座位預約制！12/24 起（乘車日前 1 個月）務必線上預訂 05:20 座位。', qr: '' },
+      { id: 'def_d12_nu001', day: 'Day 12', title: '日航／JTA NU001 登機證（關西機場 ➔ 那霸）', buyType: '已預約', price: '已開票', ready: true, code: 'NU001', url: 'https://www.jal.co.jp/jp/en/', note: '1/24 08:20 起飛 ➔ 10:55 抵那霸機場（國內線建議起飛前 60–90 分抵達航廈）。', qr: '' },
+      { id: 'def_d12_yui', day: 'Day 12', title: '沖繩單軌 24 小時一日券＆首里城門票', buyType: '現場購票', price: '24h 券 ¥800・首里城 ¥400', ready: false, code: '', url: '', note: '1/24 中午啟用 24 小時券，可一路用到 1/25 清晨 05:45 搭首班車前往那霸機場！', qr: '' },
+
+      // Day 13 (1/25)
+      { id: 'def_d13_nu301', day: 'Day 13', title: '日航／JTA NU301 登機證（那霸 ➔ 桃園 T2）＋高鐵', buyType: '已預約', price: '已開票', ready: true, code: 'NU301', url: 'https://www.jal.co.jp/jp/en/', note: '1/25 08:30 起飛 ➔ 09:15 抵桃園 T2（05:45 搭單軌首班，抵機場後再步行 5–10 分至國際線）；返台搭機捷轉高鐵回左營。', qr: '' }
+    ];
+
+    const getTickets = () => {
+      const a = safeGetObj('jp27-tickets', []);
+      return Array.isArray(a) ? a : [];
+    };
+
+    function ensureDefaultTickets(forceRestore = false) {
+      const current = getTickets();
+      const seeded = safeGetStr('jp27-tickets-ver', '');
+      if (!forceRestore && seeded === TICKET_SEED_VER && current.length > 0) return current;
+
+      const existingIds = new Set(current.map((t) => t.id));
+      const merged = [...current];
+      DEFAULT_TRIP_TICKETS.forEach((def) => {
+        if (!existingIds.has(def.id)) merged.push({ ...def });
+      });
+      safeSetObj('jp27-tickets', merged);
+      safeSetStr('jp27-tickets-ver', TICKET_SEED_VER);
+      return merged;
+    }
+
+    function restoreDefaultTickets() {
+      hapticTap();
+      const before = getTickets().length;
+      const after = ensureDefaultTickets(true).length;
+      renderTicketsSection();
+      const added = Math.max(0, after - before);
+      showToast(added > 0 ? `↺ 已補齊 ${added} 張預設行程票券` : '✅ 28 張預設票券都已完整保留！');
+    }
 
     function openDayInTickets(dayIdx) {
       const lbl = `Day ${dayIdx + 1}`;
-      ticketFilter = getTickets().some((t) => t.day === lbl) ? lbl : '全部';
+      const list = ensureDefaultTickets(false);
+      ticketFilter = list.some((t) => t.day === lbl) ? lbl : '全部';
       $id('tk-day').value = lbl;
       navigateTab('tickets');
     }
-    function prefillTicket(title, day, note) {
-      hapticTap();
-      $id('tk-title').value = title;
-      $id('tk-day').value = day;
-      $id('tk-note').value = note;
-      $id('tk-title').focus();
-    }
+
     function handleTicketQrSelect(input) {
       if (!input.files || !input.files[0]) return;
+      compressQrImageFile(input.files[0], (dataUrl) => {
+        pendingTicketQr = dataUrl;
+        $id('tk-qr-preview-img').src = pendingTicketQr;
+        $id('tk-qr-preview-wrap').classList.remove('hidden');
+        $id('tk-qr-preview-wrap').classList.add('flex');
+      });
+    }
+
+    function compressQrImageFile(file, onDone) {
       const rd = new FileReader();
       rd.onload = (e) => {
         const img = new Image();
         img.onload = () => {
           const c = document.createElement('canvas');
           let w = img.width, h = img.height, max = 960;
-          if (Math.max(w, h) > max) { if (w >= h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+          if (Math.max(w, h) > max) {
+            if (w >= h) { h = Math.round(h * max / w); w = max; }
+            else { w = Math.round(w * max / h); h = max; }
+          }
           c.width = w; c.height = h;
           const ctx = c.getContext('2d');
           ctx.fillStyle = '#FFFFFF';
           ctx.fillRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
-          pendingTicketQr = c.toDataURL('image/jpeg', 0.85);
-          $id('tk-qr-preview-img').src = pendingTicketQr;
-          $id('tk-qr-preview-wrap').classList.remove('hidden');
-          $id('tk-qr-preview-wrap').classList.add('flex');
+          onDone(c.toDataURL('image/jpeg', 0.85));
         };
         img.src = e.target.result;
       };
-      rd.readAsDataURL(input.files[0]);
+      rd.readAsDataURL(file);
     }
+
     function clearPendingTicketQr() {
       pendingTicketQr = '';
-      $id('tk-file-input').value = '';
-      $id('tk-qr-preview-wrap').classList.add('hidden');
-      $id('tk-qr-preview-wrap').classList.remove('flex');
+      const inp = $id('tk-file-input');
+      if (inp) inp.value = '';
+      $id('tk-qr-preview-wrap')?.classList.add('hidden');
+      $id('tk-qr-preview-wrap')?.classList.remove('flex');
     }
+
     function addTicketItem() {
       hapticTap();
       const title = $id('tk-title').value.trim();
       if (!title) return showToast('⚠️ 請輸入票券名稱');
       const rawUrl = $id('tk-url').value.trim();
       const url = rawUrl ? (/^https?:\/\//i.test(rawUrl) ? rawUrl : 'https://' + rawUrl) : '';
-      const list = getTickets();
-      list.unshift({ id: 'tk_' + Date.now(), title, day: $id('tk-day').value, code: $id('tk-code').value.trim(), url, note: $id('tk-note').value.trim(), qr: pendingTicketQr });
+      const buyType = $id('tk-buy-type')?.value || '事前預訂';
+      const price = ($id('tk-price')?.value || '').trim();
+      const list = ensureDefaultTickets(false);
+      list.unshift({
+        id: 'tk_' + Date.now(),
+        title,
+        day: $id('tk-day').value,
+        buyType,
+        price,
+        ready: buyType === '已預約' || Boolean(pendingTicketQr),
+        code: $id('tk-code').value.trim(),
+        url,
+        note: $id('tk-note').value.trim(),
+        qr: pendingTicketQr
+      });
       if (!safeSetObj('jp27-tickets', list)) return showToast('⚠️ 瀏覽器空間不足，請刪除舊圖後重試');
-      $id('tk-title').value = ''; $id('tk-code').value = ''; $id('tk-url').value = ''; $id('tk-note').value = '';
+      $id('tk-title').value = '';
+      $id('tk-price').value = '';
+      $id('tk-code').value = '';
+      $id('tk-url').value = '';
+      $id('tk-note').value = '';
       clearPendingTicketQr();
+      $id('tk-add-details')?.removeAttribute('open');
       renderTicketsSection();
-      showToast(`🎫 已儲存「${title}」`);
+      showToast(`🎫 已新增「${title}」`);
     }
+
+    function toggleTicketReady(id) {
+      hapticTap();
+      const list = ensureDefaultTickets(false);
+      const target = list.find((t) => t.id === id);
+      if (!target) return;
+      target.ready = !target.ready;
+      safeSetObj('jp27-tickets', list);
+      renderTicketsSection();
+      showToast(target.ready ? '✅ 已標記為備妥' : '⬜ 已改回待備妥', 1600);
+    }
+
+    function triggerCardQrUpload(id) {
+      hapticTap();
+      activeQrUploadTicketId = id;
+      const inp = $id('tk-card-qr-input');
+      if (inp) { inp.value = ''; inp.click(); }
+    }
+
+    function handleCardQrUpload(input) {
+      if (!input.files || !input.files[0] || !activeQrUploadTicketId) return;
+      const targetId = activeQrUploadTicketId;
+      activeQrUploadTicketId = null;
+      compressQrImageFile(input.files[0], (dataUrl) => {
+        const list = ensureDefaultTickets(false);
+        const target = list.find((t) => t.id === targetId);
+        if (!target) return;
+        target.qr = dataUrl;
+        target.ready = true;
+        if (!safeSetObj('jp27-tickets', list)) return showToast('⚠️ 瀏覽器空間不足，請先清理舊照片');
+        renderTicketsSection();
+        showToast(`📲 已存入「${target.title}」QR 碼並標記備妥！`);
+      });
+      input.value = '';
+    }
+
+    function openEditTicketModal(id) {
+      const t = ensureDefaultTickets(false).find((x) => x.id === id);
+      if (!t) return;
+      $id('etk-id').value = t.id;
+      $id('etk-title').value = t.title || '';
+      $id('etk-buy-type').value = t.buyType || '事前預訂';
+      $id('etk-price').value = t.price || '';
+      $id('etk-code').value = t.code || '';
+      $id('etk-url').value = t.url || '';
+      $id('etk-note').value = t.note || '';
+      openModal('modal-ticket-edit');
+    }
+
+    function saveEditedTicket() {
+      hapticTap();
+      const id = $id('etk-id').value;
+      const list = ensureDefaultTickets(false);
+      const target = list.find((t) => t.id === id);
+      if (!target) return;
+      const newTitle = $id('etk-title').value.trim();
+      if (!newTitle) return showToast('⚠️ 票券名稱不可空白');
+      const rawUrl = $id('etk-url').value.trim();
+      target.title = newTitle;
+      target.buyType = $id('etk-buy-type').value;
+      target.price = $id('etk-price').value.trim();
+      target.code = $id('etk-code').value.trim();
+      target.url = rawUrl ? (/^https?:\/\//i.test(rawUrl) ? rawUrl : 'https://' + rawUrl) : '';
+      target.note = $id('etk-note').value.trim();
+      safeSetObj('jp27-tickets', list);
+      closeModal('modal-ticket-edit');
+      renderTicketsSection();
+      showToast('💾 票券資訊已更新！');
+    }
+
     function deleteTicketItem(id) {
       hapticTap();
-      safeSetObj('jp27-tickets', getTickets().filter((t) => t.id !== id));
+      safeSetObj('jp27-tickets', ensureDefaultTickets(false).filter((t) => t.id !== id));
       renderTicketsSection();
-      showToast('🗑️ 已刪除票券');
+      showToast('🗑️ 已刪除票券（隨時可點「補齊預設」復原）');
     }
+
     function openQrModal(id) {
-      const t = getTickets().find((x) => x.id === id);
+      const t = ensureDefaultTickets(false).find((x) => x.id === id);
       if (!t || !t.qr) return;
       $id('qrf-day').textContent = t.day;
       $id('qrf-title').textContent = t.title;
@@ -2069,27 +2381,84 @@
       }
       openModal('modal-qr-full');
     }
+
+    function getBuyTypeBadgeClass(buyType) {
+      if (buyType === '已預約') return 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-200';
+      if (buyType === '事前預訂') return 'bg-rose-500/20 text-rose-800 dark:text-rose-200';
+      if (buyType === '行前必辦') return 'bg-purple-500/20 text-purple-800 dark:text-purple-200';
+      if (buyType === '現場購票') return 'bg-sky-500/20 text-sky-800 dark:text-sky-200';
+      return 'bg-slate-500/20 text-slate-700 dark:text-slate-200';
+    }
+
+    function getDaySortWeight(dayLabel) {
+      if (dayLabel === '通用') return 0;
+      const m = /^Day\s+(\d+)$/.exec(dayLabel || '');
+      return m ? parseInt(m[1], 10) : 99;
+    }
+
     function renderTicketsSection() {
-      const list = getTickets();
-      $id('nav-ticket-count').textContent = `${list.length}張`;
-      $id('ticket-total-badge').textContent = `${list.length} 張`;
-      const days = ['全部', ...Array.from(new Set(list.map((t) => t.day)))];
-      if (!days.includes(ticketFilter)) ticketFilter = '全部';
-      $id('ticket-filter-bar').innerHTML = days.map((f) => `<button type="button" onclick="ticketFilter='${escapeHtml(f)}';renderTicketsSection();" class="shrink-0 px-3 py-1 rounded-full text-xs font-bold ${ticketFilter === f ? 'bg-coral text-white' : 'liquid-glass'}">${escapeHtml(f)}</button>`).join('');
-      const filtered = ticketFilter === '全部' ? list : list.filter((t) => t.day === ticketFilter);
+      const list = ensureDefaultTickets(false);
+      const readyCount = list.filter((t) => Boolean(t.ready)).length;
+      const totalCount = list.length;
+      const pct = totalCount > 0 ? Math.round((readyCount / totalCount) * 100) : 0;
+
+      $id('nav-ticket-count').textContent = `${readyCount}/${totalCount}`;
+      $id('ticket-total-badge').textContent = `已備妥 ${readyCount} / ${totalCount} 張`;
+      const pBar = $id('ticket-progress-bar');
+      if (pBar) pBar.style.width = `${pct}%`;
+
+      const uniqueDays = Array.from(new Set(list.map((t) => t.day))).sort((a, b) => getDaySortWeight(a) - getDaySortWeight(b));
+      const filterTabs = ['全部', '⬜ 待備妥', '✅ 已備妥', ...uniqueDays];
+      if (!filterTabs.includes(ticketFilter)) ticketFilter = '全部';
+
+      $id('ticket-filter-bar').innerHTML = filterTabs.map((f) => `
+        <button type="button" onclick="ticketFilter='${escapeHtml(f)}';renderTicketsSection();" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all ${ticketFilter === f ? 'bg-coral text-white shadow-sm' : 'liquid-glass'}">
+          ${escapeHtml(f)}
+        </button>
+      `).join('');
+
+      const filtered = list.filter((t) => {
+        if (ticketFilter === '全部') return true;
+        if (ticketFilter === '⬜ 待備妥') return !t.ready;
+        if (ticketFilter === '✅ 已備妥') return Boolean(t.ready);
+        return t.day === ticketFilter;
+      });
+
       $id('ticket-list-grid').innerHTML = filtered.length === 0
-        ? '<div class="col-span-full liquid-glass rounded-3xl p-8 text-center text-xs text-slate-400">尚未新增票券，點上方範本或上傳 QR 截圖即可收藏！</div>'
+        ? '<div class="col-span-full liquid-glass rounded-3xl p-8 text-center text-xs text-slate-400">這個篩選條件下目前沒有票券</div>'
         : filtered.map((t) => `
-          <article class="liquid-glass rounded-3xl p-4 space-y-2.5 min-w-0">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-900 dark:text-amber-200 text-xs font-black">${escapeHtml(t.day)}</span>
-              <button type="button" onclick="deleteTicketItem('${escapeHtml(t.id)}')" class="text-xs font-bold text-rose-500">🗑️ 刪除</button>
+          <article class="liquid-glass rounded-3xl p-4 flex flex-col justify-between gap-2.5 min-w-0 ${t.ready ? 'ring-2 ring-emerald-400/60' : ''}">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-900 dark:text-amber-200 text-xs font-black">${escapeHtml(t.day)}</span>
+                  ${t.buyType ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-black ${getBuyTypeBadgeClass(t.buyType)}">${escapeHtml(t.buyType)}</span>` : ''}
+                  ${t.price ? `<span class="px-2 py-0.5 rounded-full bg-white/60 dark:bg-slate-800/60 text-[11px] font-bold text-slate-600 dark:text-slate-300">${escapeHtml(t.price)}</span>` : ''}
+                </div>
+                <button type="button" onclick="toggleTicketReady('${escapeHtml(t.id)}')" class="px-2.5 py-1 rounded-full text-xs font-black transition active:scale-95 ${t.ready ? 'bg-emerald-500 text-white shadow-sm' : 'bg-white/75 dark:bg-slate-800/75 text-slate-600 dark:text-slate-300 border border-slate-300/60 dark:border-white/15'}">
+                  ${t.ready ? '✅ 已備妥' : '⬜ 待備妥'}
+                </button>
+              </div>
+
+              <h3 class="font-black text-base leading-snug break-words">${escapeHtml(t.title)}</h3>
+
+              ${t.qr ? `<button type="button" onclick="openQrModal('${escapeHtml(t.id)}')" class="w-full p-2.5 rounded-2xl bg-white border border-slate-200 flex flex-col items-center gap-1"><img src="${t.qr}" alt="QR" class="max-h-32 w-auto object-contain" /><span class="text-[11px] font-black text-sky-600">🔍 點擊白底全螢幕掃描</span></button>` : ''}
+
+              ${t.code ? `<div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-white/60 dark:bg-slate-800/60 text-xs"><span class="font-mono font-black truncate">${escapeHtml(t.code)}</span><button type="button" onclick="copyFlightCode('${escapeHtml(t.code)}')" class="px-2 py-0.5 rounded-lg bg-amber-400 text-slate-900 font-black shrink-0">複製</button></div>` : ''}
+
+              ${t.note ? `<div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">📝 ${escapeHtml(t.note)}</div>` : ''}
             </div>
-            <h3 class="font-black text-base break-words">${escapeHtml(t.title)}</h3>
-            ${t.qr ? `<button type="button" onclick="openQrModal('${escapeHtml(t.id)}')" class="w-full p-2.5 rounded-2xl bg-white border border-slate-200 flex flex-col items-center gap-1"><img src="${t.qr}" alt="QR" class="max-h-32 w-auto object-contain" /><span class="text-[11px] font-black text-sky-600">🔍 點擊白底全螢幕掃描</span></button>` : ''}
-            ${t.code ? `<div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-white/60 dark:bg-slate-800/60 text-xs"><span class="font-mono font-black truncate">${escapeHtml(t.code)}</span><button type="button" onclick="copyFlightCode('${escapeHtml(t.code)}')" class="px-2 py-0.5 rounded-lg bg-amber-400 text-slate-900 font-black shrink-0">複製</button></div>` : ''}
-            ${t.note ? `<div class="text-xs text-slate-500 dark:text-slate-300">📝 ${escapeHtml(t.note)}</div>` : ''}
-            ${t.url ? `<a href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" class="native-ext-link w-full py-2.5 rounded-xl bg-sky-500 text-white text-xs font-black">🔗 開啟電子票券連結</a>` : ''}
+
+            <div class="space-y-2 pt-2 border-t border-white/40 dark:border-white/10">
+              ${t.url ? `<a href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" class="native-ext-link w-full py-2 rounded-xl bg-sky-500 text-white text-xs font-black shadow-sm">🔗 開啟購票 / 電子憑證連結</a>` : ''}
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="triggerCardQrUpload('${escapeHtml(t.id)}')" class="flex-1 py-2 px-2.5 rounded-xl bg-amber-400/25 text-amber-900 dark:text-amber-200 font-black text-xs active:scale-95 transition">
+                  ${t.qr ? '🔄 更換 QR' : '📲 上傳 QR'}
+                </button>
+                <button type="button" onclick="openEditTicketModal('${escapeHtml(t.id)}')" class="flex-1 py-2 px-2.5 rounded-xl liquid-glass font-bold text-xs active:scale-95 transition">✏️ 編輯代號</button>
+                <button type="button" onclick="deleteTicketItem('${escapeHtml(t.id)}')" class="py-2 px-2.5 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300 font-bold text-xs active:scale-95 transition" title="刪除此票券">🗑️</button>
+              </div>
+            </div>
           </article>
         `).join('');
     }
@@ -2418,6 +2787,110 @@
       window.speechSynthesis.speak(u);
     }
 
+    let currentCustomZh = '';
+    let currentCustomJa = '';
+
+    function getGoogleTranslateUrl(text) {
+      const base = 'https://translate.google.com/?sl=zh-TW&tl=ja&op=translate';
+      return text ? `${base}&text=${encodeURIComponent(text)}` : base;
+    }
+
+    function updateGoogleTransLink() {
+      const txt = ($id('custom-trans-input')?.value || '').trim();
+      const url = getGoogleTranslateUrl(txt);
+      const g1 = $id('custom-trans-glink'), g2 = $id('custom-trans-fallback-link'), g3 = $id('custom-trans-res-glink');
+      if (g1) g1.href = url;
+      if (g2) g2.href = url;
+      if (g3) g3.href = url;
+    }
+
+    function clearCustomTrans() {
+      hapticTap();
+      const inp = $id('custom-trans-input');
+      if (inp) inp.value = '';
+      currentCustomZh = '';
+      currentCustomJa = '';
+      $id('custom-trans-result')?.classList.add('hidden');
+      $id('custom-trans-fallback')?.classList.add('hidden');
+      updateGoogleTransLink();
+    }
+
+    async function fetchWithTimeout(url, ms = 5000) {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, { signal: ctrl.signal });
+      } finally {
+        clearTimeout(tid);
+      }
+    }
+
+    async function translateCustomToJapanese() {
+      hapticTap();
+      const inp = $id('custom-trans-input');
+      const text = (inp?.value || '').trim();
+      if (!text) return showToast('⚠️ 請先輸入想翻譯的中文');
+
+      const btn = $id('btn-custom-trans');
+      const resBox = $id('custom-trans-result');
+      const fbBox = $id('custom-trans-fallback');
+      const gUrl = getGoogleTranslateUrl(text);
+      updateGoogleTransLink();
+
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ 翻譯中...'; }
+      resBox?.classList.add('hidden');
+      fbBox?.classList.add('hidden');
+
+      let jaResult = '';
+
+      // 優先：Google Translate 非官方免費端點（5 秒逾時）
+      try {
+        const r1 = await fetchWithTimeout(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-TW&tl=ja&dt=t&q=${encodeURIComponent(text)}`, 5000);
+        if (r1.ok) {
+          const d1 = await r1.json();
+          if (Array.isArray(d1) && Array.isArray(d1[0])) {
+            jaResult = d1[0].map((seg) => (Array.isArray(seg) ? seg[0] : '')).join('').trim();
+          }
+        }
+      } catch {}
+
+      // 備援：MyMemory 翻譯 API（5 秒逾時）
+      if (!jaResult) {
+        try {
+          const r2 = await fetchWithTimeout(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=zh-TW|ja`, 5000);
+          if (r2.ok) {
+            const d2 = await r2.json();
+            const cand = d2?.responseData?.translatedText;
+            if (cand && typeof cand === 'string' && !cand.toUpperCase().includes('MYMEMORY WARNING')) {
+              jaResult = cand.trim();
+            }
+          }
+        } catch {}
+      }
+
+      if (btn) { btn.disabled = false; btn.textContent = '🔄 翻譯成日文'; }
+
+      if (jaResult) {
+        currentCustomZh = text;
+        currentCustomJa = jaResult;
+        $id('custom-trans-ja').textContent = jaResult;
+        $id('custom-trans-zh').textContent = `原文：${text}`;
+        resBox?.classList.remove('hidden');
+        showToast('✅ 翻譯完成，可直接點 🔊 日語朗讀');
+      } else {
+        fbBox?.classList.remove('hidden');
+        showToast('⚠️ 即時翻譯暫時無法連線，請直接開啟 Google 翻譯', 3200);
+        try { window.open(gUrl, '_blank', 'noopener,noreferrer'); } catch {}
+      }
+    }
+
+    async function copyCustomJapanese() {
+      hapticTap();
+      if (!currentCustomJa) return;
+      const ok = await copyToClipboardSafe(currentCustomJa);
+      showToast(ok ? '📋 已複製日文譯文！' : '⚠️ 複製失敗，請長按文字手動複製');
+    }
+
     /* =========================================================
        16. 實用小工具：匯率、免稅、外觀、彈窗與備份
        ========================================================= */
@@ -2513,13 +2986,15 @@
         showToast(`♻️ 已成功還原 ${restored} 筆設定與紀錄！`, 3000);
       } catch { showToast('❌ 還原失敗，請確認 JSON 格式是否完整'); }
     }
+
+    /* PWA 離線快取：自動註冊同目錄下的 sw.js */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
+      });
+    }
   </script>
-  <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js');
-    });
-  }
-</script>
 </body>
 </html>
